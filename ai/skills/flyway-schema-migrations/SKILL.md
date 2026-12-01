@@ -14,6 +14,8 @@ Use when adding/reviewing Flyway SQL migrations, changing persistent data struct
 - Keep PostgreSQL as the database contract and check the project's configured database and Flyway versions before using version-specific SQL or features.
 - Align schema changes with JPA entities, repositories, mappings, and behavior.
 - Do not run migrations against a shared or production database without explicit approval.
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## Required workflow
 

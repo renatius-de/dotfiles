@@ -111,6 +111,8 @@ Apply to Java source/tests, build files, and Spring Boot/Quarkus configuration. 
 
 ## Code style & guardrails
 
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - Preserve public contracts, repository conventions, and supported runtimes unless the task explicitly changes them.
 - Manage dependency versions through existing BOMs, version catalogs, or parent builds. Do not suppress compiler, static analysis, or test failures without a documented reason and clear scope.
 - Run the narrowest relevant test first, then the module suite, and finally the usual verification task when practical.

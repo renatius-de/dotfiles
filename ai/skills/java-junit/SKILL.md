@@ -12,6 +12,8 @@ Framework-neutral guidance for fast, deterministic unit tests. For Spring slices
 1. Read `pom.xml`/`build.gradle*`: JUnit version (`junit-jupiter`, `junit-bom`, or inherited from a Spring Boot BOM), assertion library, Mockito, Surefire/Failsafe versions, Java release.
 2. Copy the conventions already in `src/test/java` (naming, assertion library, static imports, mocking style). Do not introduce AssertJ, Mockito or JaCoCo into a project that lacks them without asking.
 3. Never bump the JUnit major version implicitly; upgrading is its own task (see `java-upgrade` if installed).
+4. Always follow and strictly adhere to the existing coding style of the target project.
+5. Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## JUnit 5 vs JUnit 6
 

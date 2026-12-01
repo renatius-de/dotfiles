@@ -54,6 +54,8 @@ When generating code involving algorithms, control flow, or communication betwee
 
 ## Code Generation Rules for Copilot
 
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - **Pattern Recognition:** When prompted to solve a problem that maps to a GoF pattern (e.g., "I need a way to undo this action", "I have multiple ways to calculate taxes"), explicitly mention the pattern you are applying in comments.
 - **Interface First:** Generate the interface or abstract base class *before* generating concrete implementations.
 - **Immutability & Encapsulation:** Make fields `private` by default. Provide getters/setters only when necessary. Favor immutable objects.

@@ -151,6 +151,8 @@ When the repository has no Java application, do not invent compile or runtime ev
 
 ## Quality rules
 
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - Prefer explicit, consumer-oriented documentation over annotation density.
 - Keep descriptions concise but complete; explain constraints and behavior that a client must know.
 - Reuse schemas and responses instead of copy-pasting nearly identical definitions.

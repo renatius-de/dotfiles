@@ -23,6 +23,11 @@ Dependabot is GitHub's built-in dependency management tool with three core capab
 
 All configuration lives in a **single file**: `.github/dependabot.yml` on the default branch. GitHub does **not** support multiple `dependabot.yml` files per repository.
 
+## Project coding style and imports
+
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
+
 ## Configuration Workflow
 
 Follow this process when creating or optimizing a `dependabot.yml`:
