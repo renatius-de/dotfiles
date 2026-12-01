@@ -20,6 +20,9 @@ Practical guidance for Spring Security 6.x (Spring Boot 3.x) and 7.x (Spring Boo
 
 ## Core configuration
 
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
+
 Declare a `SecurityFilterChain` bean. `WebSecurityConfigurerAdapter` no longer exists.
 
 ```java

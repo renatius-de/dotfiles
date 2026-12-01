@@ -132,6 +132,8 @@ Apply these Java 25 patterns where appropriate:
 
 ## Refactoring rules
 
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - Prefer readability over cleverness.
 - Prefer early returns and guard clauses over deeply nested branching.
 - Prefer small, single-purpose methods over giant imperative blocks.

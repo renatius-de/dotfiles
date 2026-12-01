@@ -41,6 +41,8 @@ Problem -> anti-pattern -> fix library for entity mapping and querying. Framewor
 10. Write and flush in batches for bulk work and clear the persistence context periodically.
 11. Verify behavior with statement counts in tests against the real database engine.
 12. Follow the schema management rule below.
+13. Always follow and strictly adhere to the existing coding style of the target project.
+14. Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## Schema management rule
 

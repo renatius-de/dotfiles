@@ -56,13 +56,21 @@ Run real dependencies (databases, brokers, caches) in Docker for integration tes
 
 Gradle: `testImplementation platform("org.testcontainers:testcontainers-bom:2.0.5")`, then the same Testcontainers artifacts without versions, plus `testRuntimeOnly "org.postgresql:postgresql:42.7.14"`. The Testcontainers module does not bundle the JDBC driver; skip the explicit driver when the project already depends on one (e.g. via Spring Boot's BOM).
 
+## Coding style and imports
+
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
+
 ## Minimal test
 
 ```java
+import java.sql.DriverManager;
 import org.junit.jupiter.api.Test;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Testcontainers
 class CustomerStoreIT {
@@ -72,9 +80,9 @@ class CustomerStoreIT {
 
     @Test
     void connects() throws Exception {
-        try (var c = java.sql.DriverManager.getConnection(
+        try (var c = DriverManager.getConnection(
                 POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword())) {
-            org.junit.jupiter.api.Assertions.assertTrue(c.isValid(2));
+            assertTrue(c.isValid(2));
         }
     }
 }

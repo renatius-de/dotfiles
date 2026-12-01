@@ -157,6 +157,8 @@ Automatically check if documentation updates are needed when:
 
 **Verify and update code examples when:**
 
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - Function signatures change
   - Update all code snippets using the function
   - Verify examples still compile/run

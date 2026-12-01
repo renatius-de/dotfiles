@@ -8,6 +8,11 @@ applyTo: "**/pom.xml,**/build.gradle,**/build.gradle.kts,**/gradle/libs.versions
 
 For dependency maintenance in Maven POMs, Gradle build files, and version catalogs. Use the `direct-dependency-update` skill for requested updates.
 
+## Project coding style and imports
+
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
+
 ## Scope and direct-dependency boundary
 
 - Inspect/update only dependencies explicitly declared in affected Maven/Gradle configuration.

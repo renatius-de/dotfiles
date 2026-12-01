@@ -14,6 +14,8 @@ description: 'Quarkus development standards and instructions'
 
 ## CDI and code
 
+- Always follow and strictly adhere to the existing coding style of the target project.
+- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - Use constructor injection; `@Inject` is optional on a single constructor. Avoid field injection in production code.
 - Prefer `@ApplicationScoped` beans; use `jakarta.*` imports only.
 - Use records for DTOs. Keep REST resources thin and delegate to services.
