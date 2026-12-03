@@ -16,8 +16,6 @@ Scope: application code inside an existing Quarkus project. Project creation is 
 5. Verify with dev mode (`./mvnw quarkus:dev`, then `/q/dev-ui`) and `./mvnw verify`; write a `@QuarkusTest` per feature. Do not claim something works without running it.
 6. Use `jakarta.*` imports, records for DTOs, thin resources delegating to services.
 7. Never hard-code secrets or add credentials to `application.properties`; see `references/config-cdi.md`.
-8. Always follow and strictly adhere to the existing coding style of the target project.
-9. Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## Quick decisions
 
