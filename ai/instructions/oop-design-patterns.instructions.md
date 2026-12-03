@@ -1,4 +1,5 @@
 ---
+name: oop-design-patterns
 description: 'Best practices for applying Object-Oriented Programming (OOP) design patterns, including Gang of Four (GoF) patterns and SOLID principles, to ensure clean, maintainable, and scalable code.'
 applyTo: '**/*.py, **/*.java, **/*.ts, **/*.js, **/*.cs'
 ---

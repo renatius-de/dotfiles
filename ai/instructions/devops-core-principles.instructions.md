@@ -1,5 +1,6 @@
 ---
-applyTo: '*'
+name: devops-core-principles
+applyTo: "**/.github/workflows/**,**/Dockerfile,**/Dockerfile.*,**/dockerfile,**/dockerfile.*,**/docker-compose*.yml,**/docker-compose*.yaml,**/compose.yml,**/compose.yaml,**/k8s/**/*.yaml,**/k8s/**/*.yml,**/kubernetes/**/*.yaml,**/kubernetes/**/*.yml"
 description: 'Foundational instructions covering core DevOps principles, culture (CALMS), and key metrics (DORA) to guide GitHub Copilot in understanding and promoting effective software delivery.'
 ---
 
