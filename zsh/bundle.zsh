@@ -15,6 +15,7 @@ plugins=(
   history-substring-search
   jenv
   sudo
+  thefuck
   vi-mode
   zsh-navigation-tools
 )
