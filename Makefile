@@ -20,6 +20,7 @@ BREW_FORMULAS := \
 	ncdu \
 	neovim \
 	python \
+ thefuck \
 	#
 
 WORK_BREW_PACKAGES := \
