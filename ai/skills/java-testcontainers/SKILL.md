@@ -56,11 +56,6 @@ Run real dependencies (databases, brokers, caches) in Docker for integration tes
 
 Gradle: `testImplementation platform("org.testcontainers:testcontainers-bom:2.0.5")`, then the same Testcontainers artifacts without versions, plus `testRuntimeOnly "org.postgresql:postgresql:42.7.14"`. The Testcontainers module does not bundle the JDBC driver; skip the explicit driver when the project already depends on one (e.g. via Spring Boot's BOM).
 
-## Coding style and imports
-
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
-
 ## Minimal test
 
 ```java

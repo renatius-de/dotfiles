@@ -14,8 +14,6 @@ Use when changing Protobuf definitions, generated gRPC APIs, Spring gRPC impleme
 - Keep REST and gRPC behavior aligned for shared domain operations when their contracts describe the same behavior. Do not change the REST API unless it is required and in scope.
 - Preserve the repository's REST/gRPC benchmark comparability when changing search, filtering, or pagination behavior.
 - Do not introduce streaming RPCs, authentication changes, or new public operations without an explicit requirement.
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## Required workflow
 

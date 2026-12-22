@@ -7,11 +7,6 @@ description: 'Build Quarkus native executables (Mandrel/GraalVM), fix native fai
 
 Check the project's Quarkus version first. For generic (non-Quarkus) GraalVM work, use the optional `java-add-graalvm-native-image-support` skill if installed (otherwise see the GraalVM docs, <https://www.graalvm.org/latest/reference-manual/native-image/>).
 
-## Coding style and imports
-
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
-
 ## Native build
 
 ```bash

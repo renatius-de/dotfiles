@@ -138,8 +138,6 @@ Run the narrowest available compilation, test, or type-check command for the aff
 
 ## Record-specific rules
 
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - A record is shallowly immutable: record components cannot be reassigned, but referenced mutable objects can still be mutated. Do not claim deep immutability without verifying component types and defensive copying.
 - Records cannot extend classes, declare additional instance fields, or provide instance setters.
 - Records may implement interfaces and may contain static members, nested types, constructors, and domain methods.
