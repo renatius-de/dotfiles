@@ -1,4 +1,5 @@
 ---
+name: spring-boot-development
 description: 'Guidelines for building Spring Boot base applications'
 applyTo: '**/*.java'
 ---

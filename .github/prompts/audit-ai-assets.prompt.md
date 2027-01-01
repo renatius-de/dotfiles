@@ -27,7 +27,7 @@ When changing an instruction, skill, or prompt:
 
 When changing a prompt, preserve clear role, applicability, context anchors, constraints, ambiguity handling, executable validation, and a structured output contract. Never request hidden chain-of-thought; request concise evidence, assumptions, and conclusions instead.
 
-Do not modify README files without explicit user approval. Do not create speculative assets or silently rename existing ones.
+Update README files only when a code or configuration change requires them. Keep README changes concise and factual. Do not create speculative assets or silently rename existing ones.
 
 ## Output
 

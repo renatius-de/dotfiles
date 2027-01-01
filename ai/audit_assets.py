@@ -41,14 +41,25 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
         return {}, ["unterminated YAML frontmatter"]
     metadata: dict[str, str] = {}
     errors: list[str] = []
+    block_scalar_key: str | None = None
     for line_number, line in enumerate(text[4:closing].splitlines(), start=2):
         if not line.strip():
+            continue
+        if line.startswith((" ", "\t")):
+            if block_scalar_key:
+                continue
             continue
         match = re.fullmatch(r"([A-Za-z][A-Za-z0-9_-]*):\s*(.*)", line)
         if not match:
             errors.append(f"invalid frontmatter line {line_number}: {line}")
             continue
-        metadata[match.group(1)] = match.group(2).strip().strip('"')
+        key, value = match.groups()
+        if value in {"|", "|-", "|+", ">", ">-", ">+"}:
+            block_scalar_key = key
+            metadata[key] = ""
+        else:
+            block_scalar_key = None
+            metadata[key] = value.strip().strip('"')
     return metadata, errors
 
 
@@ -62,7 +73,8 @@ def markdown_checks(path: Path, text: str) -> list[str]:
         findings.append("no Markdown heading")
     if re.search(r"^#{1,6}[^ #]", text, re.MULTILINE):
         findings.append("heading marker is not followed by a space")
-    for target in re.findall(r"\[[^]]+\]\(([^)#]+)(?:#[^)]+)?\)", text):
+    prose = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    for target in re.findall(r"\[[^]]+\]\(([^)#]+)(?:#[^)]+)?\)", prose):
         if target.startswith(("http://", "https://", "mailto:")):
             continue
         if not (path.parent / target).exists() and not (ROOT / target).exists():
