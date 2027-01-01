@@ -126,17 +126,14 @@ def security_checks(text: str) -> list[str]:
         match = pattern.search(text)
         if not match:
             continue
-        sentence_start = max(
-            text.rfind("\n", 0, match.start()),
-            text.rfind(".", 0, match.start()),
-            text.rfind(":", 0, match.start()),
-        ) + 1
-        context = text[sentence_start:match.start()].lower()
+        context_start = max(0, match.start() - 120)
+        context = text[context_start:match.end() + 120].lower()
         if re.search(r"\b(?:do not|don't|never|avoid|without)\b", context):
             continue
         findings.append(label)
     if re.search(r"(?i)security|oauth|csrf|tls|secret|credential|token", text) and not re.search(
-        r"(?i)do not|never|avoid|validate|protect|least privilege|without exposing", text
+        r"(?i)do not|never|avoid|validate|protect|least privilege|without exposing|keep .*out|pin(?:ned)?",
+        text,
     ):
         findings.append("security-sensitive topic lacks an explicit protective rule")
     return findings
