@@ -1,8 +1,8 @@
 ---
 name: change-module
-description: Implement a focused, safe change in one dotfiles module while preserving repository workflows.
+description: "Implement a focused, safe change in one dotfiles module while preserving repository workflows."
+disable-model-invocation: true
 ---
-
 Act as a senior maintainer of this macOS and Linux dotfiles repository.
 
 ## Request contract

@@ -1,8 +1,8 @@
 ---
 name: review-install-safety
-description: Review dotfiles installation, cleanup, download, privilege, and secret-handling risks.
+description: "Review dotfiles installation, cleanup, download, privilege, and secret-handling risks."
+disable-model-invocation: true
 ---
-
 Act as a security-focused maintainer reviewing a dotfiles installation flow.
 
 ## Context anchors
