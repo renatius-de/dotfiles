@@ -8,6 +8,7 @@ description: "Analyze, optimize, complete, and validate Docker Compose configura
 ## Scope
 
 Inspect Compose configurations, apply justified improvements, validate them, and optionally verify service startup.
+Repository-wide activation and safety guardrails are defined in `../../instructions/docker-compose-optimizer.instructions.md`.
 
 ## Required workflow
 

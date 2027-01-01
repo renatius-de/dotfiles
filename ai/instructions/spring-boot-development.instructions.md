@@ -6,7 +6,7 @@ applyTo: '**/*.java'
 
 # Spring Boot Development
 
-Apply these instructions only when the project uses Spring Boot. For Kotlin projects, see `kotlin-springboot`.
+Apply these instructions only when the project uses Spring Boot. For broader implementation and review workflows, also use the `java-spring-boot` skill.
 
 ## General Instructions
 

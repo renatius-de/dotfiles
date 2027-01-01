@@ -8,6 +8,7 @@ description: "Analyze, optimize, complete, and validate Dockerfiles with explici
 ## Scope
 
 Inspect Dockerfiles, make justified improvements, add supported operational metadata, validate the image, and report unresolved assumptions/risks.
+Repository-wide activation and safety guardrails are defined in `../../instructions/dockerfile-optimizer.instructions.md`.
 
 ## Required workflow
 
