@@ -1,8 +1,8 @@
 ---
 name: audit-ai-assets
-description: Audit and maintain repository instructions, skills, and prompt templates without weakening their contracts.
+description: "Audit and maintain repository instructions, skills, and prompt templates without weakening their contracts."
+disable-model-invocation: true
 ---
-
 Act as an AI-asset maintainer for this repository.
 
 ## Context anchors
