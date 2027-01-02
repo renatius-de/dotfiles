@@ -57,7 +57,6 @@ Apply these rules:
 
 - Move all represented instance fields into the record header.
 - Remove Lombok and Immutables annotations that the record replaces.
-- Remove imports that are no longer used, including imports for removed framework annotations.
 - Do not leave generated-code annotations or framework annotations in place unless they are explicitly supported and still required by the project.
 - Remove boilerplate getters, setters, generated `equals`, `hashCode`, and `toString` implementations when record-provided behavior is equivalent.
 - Preserve domain-specific methods and adapt them to record accessors where necessary.
@@ -139,7 +138,6 @@ Run the narrowest available compilation, test, or type-check command for the aff
 ## Record-specific rules
 
 - A record is shallowly immutable: record components cannot be reassigned, but referenced mutable objects can still be mutated. Do not claim deep immutability without verifying component types and defensive copying.
-- Records cannot extend classes, declare additional instance fields, or provide instance setters.
 - Records may implement interfaces and may contain static members, nested types, constructors, and domain methods.
 - Use the record's canonical constructor as the single validation and construction boundary.
 - Prefer the simplest implementation that preserves the original behavior; do not introduce a framework or abstraction solely to make the conversion look uniform.
@@ -148,15 +146,8 @@ Run the narrowest available compilation, test, or type-check command for the aff
 
 ## Anti-patterns to avoid
 
-- Do not convert a class without reading the entire file and checking representative usages.
-- Do not remove builders, withers, factories, or generated APIs without checking whether callers depend on them.
-- Do not replace constructor validation with weaker or reordered validation.
-- Do not assume a Lombok or Immutables annotation has no external effect.
-- Do not retain unused Lombok or Immutables imports or annotations.
 - Do not add setters or mutable escape hatches to compensate for record conversion.
 - Do not silently change serialization names, persistence mapping, JSON shape, exception types, or accessor contracts.
-- Do not claim that a record is deeply immutable when it contains mutable components.
-- Do not finish without reading the final Java file and running the narrowest available validation.
 
 ## Output format
 
