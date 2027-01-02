@@ -114,7 +114,7 @@ After each update, before another dependency, run the narrowest relevant checks:
 4. Inspect the resolved graph with `mvn dependency:tree` or `./gradlew dependencies` and confirm that only the intended direct declaration changed.
 5. Check for lockfile, dependency-verification, generated metadata, or reproducibility changes required by the existing build workflow.
 
-Use wrapper commands and repository-provided tasks. Do not download arbitrary tools or bypass verification, TLS checks, signature checks, or dependency locking to make a build pass.
+Use wrapper commands and repository-provided tasks. Do not download arbitrary tools or bypass verification, TLS checks, signature checks, dependency locking, or other repository security controls to make a build pass.
 
 ### 8. Run the mandatory post-update vulnerability scan
 
@@ -150,25 +150,11 @@ Report each updated direct dependency with its declaration location, old and new
 
 ## Decision rules
 
-- Direct dependency declarations are the only editable dependency surface by default.
-- A transitive dependency is not an update target unless the user explicitly promotes it to a direct dependency.
 - Prefer the smallest compatible update that resolves the issue and preserves the build contract.
 - Treat critical and high CVEs as priority work, but never bypass compatibility, integrity, or verification controls.
 - Treat major updates as migrations, not routine version replacements.
-- Preserve existing BOMs, platforms, catalogs, lockfiles, dependency verification, repositories, and plugin conventions.
 - Ask for clarification when ownership, version source, directness, compatibility, scanner coverage, or exception authority is materially unclear.
 - Never expose secrets or claim a vulnerability is fixed without post-update scan evidence.
-
-## Anti-patterns to avoid
-
-- Do not add a transitive dependency directly only to silence a scanner.
-- Do not use Maven dependency-management overrides or Gradle forced versions as an unapproved substitute for a direct update.
-- Do not update every dependency returned by an update report without classifying ownership, directness, compatibility, and risk.
-- Do not skip the vulnerability scan before or after an update.
-- Do not treat a passing compile or test suite as proof that known CVEs are resolved.
-- Do not suppress a vulnerability without a documented, time-bounded exception and an accountable owner.
-- Do not combine unrelated major upgrades or skip release notes and migration guides.
-- Do not bypass wrappers, lockfiles, dependency verification, TLS validation, signatures, or repository security controls.
 
 ## Expected output
 
@@ -186,16 +172,3 @@ Report results in this order:
    - Build and focused-test commands, dependency-graph comparison, lockfile or verification changes, and post-update scan comparison.
 6. **Exceptions and remaining risks**
    - Unresolved vulnerabilities, documented exceptions, unavailable checks, assumptions, and follow-up owners.
-
-## Success criteria
-
-The update is successful only when:
-
-- every changed dependency was explicitly direct or explicitly approved for promotion to direct
-- no transitive dependency was silently added, overridden, forced, or changed in a build configuration
-- the baseline and post-update vulnerability scans were run and compared for every update
-- critical and high-severity findings were resolved, escalated, or documented with an approved exception
-- compatible updates preserve build, test, runtime, and public API behavior
-- major updates follow a staged migration plan with release-note evidence
-- lockfiles and dependency-verification metadata remain consistent with repository practice
-- the final report distinguishes verified results from unavailable checks and unresolved risks
