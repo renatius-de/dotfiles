@@ -39,8 +39,8 @@ Apply to Java source/tests, build files, and Spring Boot/Quarkus configuration. 
 - Disable Open-Session-in-View; load needed data within explicit transactions and avoid lazy loading in REST response paths.
 - Use declarative HTTP clients through `@HttpExchange` for external REST communication. Define timeouts, error mapping, idempotency, and retry policies explicitly.
 - Handle REST errors centrally with `@RestControllerAdvice` and RFC 7807 `ProblemDetail`; never leak stack traces, credentials, or sensitive payloads.
-- Validate OAuth2/OIDC tokens with issuer, signature, audience, expiry, and clock-skew checks. Map roles and claims explicitly and authorize according to least privilege.
-- Instrument relevant business and infrastructure boundaries with Micrometer Observability. Use consistent metric names, tracing context, and structured logs without secrets or personal data.
+- Validate OAuth2/OIDC tokens with issuer, signature, audience, expiry, and clock-skew checks. Map roles and claims explicitly and authorize by least privilege.
+- Instrument business and infrastructure boundaries with Micrometer Observability: consistent metric names, tracing context, and structured logs without secrets or personal data.
 - Account for AOT and GraalVM Native Image compatibility: prefer static configuration and register required reflection, proxy, or resource hints explicitly.
 - Deny protected endpoints by default. Never disable TLS verification, CSRF, token validation, or authorization for tests or local development.
 
@@ -89,8 +89,8 @@ Apply to Java source/tests, build files, and Spring Boot/Quarkus configuration. 
 
 - Use Testcontainers for real database, broker, cache, or service integration instead of semantically different in-memory substitutes.
 - Prefer `@ServiceConnection`; alternatively use `@DynamicPropertySource` with `DynamicPropertyRegistry` to register container configuration before application context initialization.
-- Control container lifecycles through Testcontainers/JUnit. Use class-level lifecycle for immutable shared fixtures and method-level lifecycle for stateful or isolation-critical tests.
-- Ensure container isolation through dedicated databases, schemas, topics, or cleanup strategies. Pin images and use meaningful readiness checks instead of `latest` or arbitrary sleeps.
+- Control container lifecycles through Testcontainers/JUnit: class-level for immutable shared fixtures, method-level for stateful or isolation-critical tests.
+- Ensure isolation through dedicated databases, schemas, topics, or cleanup strategies. Pin images and use meaningful readiness checks instead of `latest` or arbitrary sleeps.
 - Use reusable containers only for explicitly enabled local feedback loops. Never rely on reuse in CI, and keep tests correct when reuse is disabled.
 - Start container tests only for integration behavior; test business logic with fast unit tests and test framework wiring, serialization, transactions, and security with appropriate slice or integration tests.
 
