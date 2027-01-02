@@ -16,8 +16,6 @@ Repository build-file policy is defined in `../../instructions/maven-gradle-buil
 - If a transitive vulnerability cannot be fixed through a safe direct-dependency update, report the path, affected component, and available remediation options. Do not silently add an override.
 - BOM/platform/catalog management is not a direct declaration; the project must explicitly declare the dependency in the relevant configuration.
 - Preserve existing repositories, plugin management, scopes, configurations, exclusions, classifiers, platforms, and version-catalog structure unless the requested update requires a documented change.
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## Required workflow
 
