@@ -87,5 +87,3 @@ State when this guidance applies.
 - Overly broad, verbose, ambiguous, or contradictory rules.
 - Stale practices, unsupported claims, and unverified examples.
 - Copying external documentation without adding project-specific value.
-- Requiring an example when a precise rule is already clear.
-- Inventing hypothetical edge cases or repeating the same guidance in multiple sections.
