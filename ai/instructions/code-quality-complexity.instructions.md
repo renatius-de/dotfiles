@@ -11,7 +11,11 @@ Applies to implementation, refactoring, and bug fixes across project code, scrip
 ## Required behavior
 
 - Reduce cyclomatic and cognitive complexity. Keep nesting to at most two conditional levels; use guard clauses/early returns and extract clear, single-purpose helpers for complex behavior.
-- Prefer direct, declarative solutions over cleverness or needless abstraction. Keep names and control flow explicit.
+- One job per function: if its name needs "and", split it.
+- Prefer direct, declarative solutions over cleverness or needless abstraction. Keep control flow explicit.
+- Names say what, not how: `calculateInvoiceTotal`, not implementation or program details.
+- Comments explain why; the code already shows what.
+- Stranger test: someone new must be able to follow the code without asking.
 - Write English errors that explain what failed, why, and relevant context without exposing sensitive data.
 
 ## Do not
