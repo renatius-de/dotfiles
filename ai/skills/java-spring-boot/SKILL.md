@@ -36,8 +36,6 @@ If these standalone skills are installed, also use them for their topic; otherwi
 
 ## Checklist
 
-- [ ] Versions, build tool and conventions detected; starters match the Boot major
-- [ ] No new infrastructure or dependency without the user's agreement
-- [ ] `./mvnw verify` / `./gradlew build` passes; secrets absent from code, properties and logs
+- [ ] Steps under "Before writing code" followed; `./mvnw verify` / `./gradlew build` passes; secrets absent from code, properties and logs
 
 See also: Spring Boot reference <https://docs.spring.io/spring-boot/reference/>, Spring Framework reference <https://docs.spring.io/spring-framework/reference/>, Spring Data <https://docs.spring.io/spring-data/commons/reference/>.
