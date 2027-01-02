@@ -94,9 +94,6 @@ Create Coding Agent workflow file:
 
 ## Content Guidelines
 
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
-
 For each file, follow these principles:
 
 **Before authoring, research existing patterns** with the fetch tool. Check the index and matching files for the asset types and technology stack in scope; fetch only relevant sources. Prefer repository-native examples, then exact stack matches, then general patterns. Record every reused source for attribution.
