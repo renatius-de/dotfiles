@@ -66,7 +66,6 @@ Apply to Java source/tests, build files, and Spring Boot/Quarkus configuration. 
 - Avoid obsolete JUnit 4 patterns such as `@RunWith`, `@Before`, `@After`, `@Ignore`, `@Category`, and legacy rule-based tests.
 - Use native JUnit support for Java Virtual Threads when running I/O-heavy or blocking test workloads. Keep test executors virtual-thread-friendly, avoid long blocking code paths in tests, and ensure deterministic cleanup for resources and external systems.
 - Give each test a single responsibility and keep fixtures minimal. A test should explain one scenario, one expected outcome, and one failure mode.
-- Prefer `@Nested` classes to express behavior and state transitions within a single domain area, for example `whenOrderIsValid`, `whenCustomerHasNoBalance`, or `whenInputIsMalformed`.
 - Use `@Tag` or project-specific naming conventions for test classification when they help separate unit, integration, smoke, or slow tests without creating implicit execution dependencies.
 - Use explicit ordering only when required by the domain; prefer fully independent tests and deterministic execution. Do not rely on test order for correctness.
 - Configure parallel execution only when the suite is designed for it: use isolated resources, avoid shared mutable state, and document any required synchronization or resource locking.
@@ -98,7 +97,6 @@ Apply to Java source/tests, build files, and Spring Boot/Quarkus configuration. 
 - Use `when(...).thenReturn(...)` for stable stubs, `thenThrow(...)` for failure paths, and `verify(...)` only for meaningful external side effects.
 - Keep Mockito matchers type-safe and consistent within each invocation. Avoid broad `any()`, deep stubs, `reset`, private/static mocking, and `verifyNoMoreInteractions` without a justified legacy exception.
 - Use `ArgumentCaptor` only when the captured value is part of the behavior under test. Mock records or sealed types only at real external boundaries; otherwise use concrete variants.
-- Keep each test free of incidental mocking. If a collaborator is not part of the observable behavior, remove it from the test.
 
 ### Testcontainers and integration tests
 
@@ -111,9 +109,8 @@ Apply to Java source/tests, build files, and Spring Boot/Quarkus configuration. 
 
 ## Code style & guardrails
 
-- Preserve public contracts, repository conventions, and supported runtimes unless the task explicitly changes them.
 - Manage dependency versions through existing BOMs, version catalogs, or parent builds. Do not suppress compiler, static analysis, or test failures without a documented reason and clear scope.
 - Run the narrowest relevant test first, then the module suite, and finally the usual verification task when practical.
 - Test affected success, validation, authorization, timeout, cancellation, persistence, and external-service failure paths.
 - Avoid obsolete Java, Spring, Quarkus, JUnit, or Mockito patterns, broad security scopes, mutable shared fixtures, flaky timing assumptions, and arbitrary sleeps.
-- Prefer simple, explicit solutions with guard clauses and at most two nesting levels. Do not add unnecessary abstractions or duplicate production logic in tests.
+- Use at most two nesting levels. Do not duplicate production logic in tests.
