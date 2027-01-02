@@ -94,21 +94,6 @@ See sections below for each optimization technique.
 
 ## Monorepo Strategies
 
-### Glob Patterns for Workspace Coverage
-
-For monorepos with many packages, use glob patterns to avoid listing each directory:
-
-```yaml
-- package-ecosystem: "npm"
-  directories:
-    - "/"
-    - "/apps/*"
-    - "/packages/*"
-    - "/services/*"
-  schedule:
-    interval: "weekly"
-```
-
 ### Cross-Directory Grouping
 
 Use `group-by: dependency-name` to create a single PR when the same dependency updates across multiple directories:
@@ -286,16 +271,6 @@ Cooldown applies to version updates only, not security updates.
 
 Settings → Advanced Security → Enable Dependabot alerts, security updates, and grouped security updates.
 
-### Group Security Updates in YAML
-
-```yaml
-groups:
-  security-patches:
-    applies-to: security-updates
-    patterns: ["*"]
-    update-types: ["patch", "minor"]
-```
-
 ### Disable Version Updates (Security Only)
 
 ```yaml
@@ -389,8 +364,6 @@ Dependabot stops rebasing a PR once anyone else pushes a commit to its branch. A
 open-pull-requests-limit: 10  # default is 5 for version, 10 for security
 ```
 
-Set to `0` to disable version updates entirely.
-
 ### Private Registries
 
 ```yaml
@@ -409,17 +382,8 @@ updates:
 
 ## FAQ
 
-**Can I have multiple `dependabot.yml` files?**
-No. GitHub supports exactly one file at `.github/dependabot.yml`. Use multiple `updates` entries within that file for different ecosystems and directories.
-
-**Does Dependabot support pnpm?**
-Yes. Use `package-ecosystem: "npm"` — Dependabot detects `pnpm-lock.yaml` automatically.
-
 **How do I reduce PR noise in a monorepo?**
 Use `groups` to batch updates, `directories` with globs for coverage, and `group-by: dependency-name` for cross-directory grouping. Consider `monthly` or `quarterly` intervals for low-priority ecosystems.
-
-**How do I handle dependencies outside the workspace?**
-Create a separate ecosystem entry with its own `directory` pointing to that location.
 
 ## Pre-Commit Dependency Scanning via AI Coding Agents
 
