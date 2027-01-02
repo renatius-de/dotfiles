@@ -45,7 +45,3 @@ Order findings by severity. If no actionable issue is supported by the reviewed 
 ## Expected output
 
 Provide a concise scope statement, prioritized evidence-based findings, safe remediation guidance, validation performed, and material limitations. Separate confirmed findings from unknowns.
-
-## Success criteria
-
-The review is bounded to authorized materials, every finding is evidence-backed and actionable, sensitive information remains protected, and validation claims accurately reflect what was checked.
