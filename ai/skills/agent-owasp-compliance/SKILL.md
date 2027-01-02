@@ -19,21 +19,6 @@ Evaluate AI agent systems against the OWASP Agentic Security Initiative (ASI) To
 
 The OWASP ASI Top 10 defines the critical security risks specific to autonomous AI agents — not LLMs, not chatbots, but agents that call tools, access systems, and act on behalf of users. This skill checks whether your agent implementation addresses each risk.
 
-```
-Codebase → Scan for each ASI control:
-  ASI-01: Prompt Injection Protection
-  ASI-02: Tool Use Governance
-  ASI-03: Agency Boundaries
-  ASI-04: Escalation Controls
-  ASI-05: Trust Boundary Enforcement
-  ASI-06: Logging & Audit
-  ASI-07: Identity Management
-  ASI-08: Policy Integrity
-  ASI-09: Supply Chain Verification
-  ASI-10: Behavioral Monitoring
-→ Generate Compliance Report (X/10 covered)
-```
-
 ## The 10 Risks
 
 | Risk | Name | What to Look For |
