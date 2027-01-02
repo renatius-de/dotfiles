@@ -9,9 +9,6 @@ description: >
 
 # exam-ready
 
-Activate this skill when a student provides study material (PDF or pasted notes)
-and a syllabus, and wants to prepare for an exam.
-
 ## What this skill does
 
 For each syllabus topic, extract from the provided material:
@@ -84,9 +81,7 @@ If the student says "I have X hours":
 ## Rules
 
 - Stay strictly within the provided material. Do not add outside knowledge under any circumstance.
-- If exam type is MCQ, replace "Write this in your exam" with "MCQ trick".
 - If no weightage is given in the syllabus, prioritize topics that appear most in the PDF.
-- If a keyword from one topic reappears in another, flag it under "Cross-references".
 - If the PDF contradicts the syllabus topic name or scope, use the PDF content but note: "Your notes cover this as [X] — answering based on that."
 - Keep everything short. The student is cramming, not researching.
 
