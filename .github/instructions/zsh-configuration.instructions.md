@@ -1,0 +1,1 @@
+../../ai/instructions/zsh-configuration.instructions.md
