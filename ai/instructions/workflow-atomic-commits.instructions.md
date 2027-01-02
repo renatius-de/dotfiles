@@ -16,9 +16,3 @@ For implementation tasks that change repository files; follow the repository's c
 ## Do not
 
 - Do not combine unrelated changes, skip or conceal final validation, or bypass repository/platform commit, test, or reporting requirements.
-
-## Completion criteria
-
-- Changes are divided into focused commits where supported by the active workflow.
-- Commit messages clearly describe each committed change.
-- Final changes have received the relevant available validation.
