@@ -1,7 +1,7 @@
 ---
 name: testing-quality
 description: "Design and run focused, reliable tests that verify observable behavior."
-applyTo: "**"
+applyTo: "**/*test*/**,**/*.test.*,**/*.spec.*"
 ---
 
 # Testing Quality Standards
