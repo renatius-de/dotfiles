@@ -26,7 +26,7 @@ Apply when authoring/reviewing Kubernetes manifests or Helm templates/values. Th
 - Keep templates deterministic and review rendered output. Avoid runtime mutation of deployed images or resources; use immutable image references, preferably digests when the workflow supports them.
 - Pin image versions instead of using floating tags such as `latest`. Derive compatible versions from project evidence or ask before changing them.
 - Avoid embedding credentials, private keys, or other secret values in manifests, chart values, examples, logs, or diffs. Use the repository's established external secret-management mechanism; if none exists, ask which mechanism to use.
-- Never commit plaintext secrets or weaken TLS verification to make a deployment work.
+- Never weaken TLS verification to make a deployment work.
 
 ### 3. Specify workload resources and health
 
@@ -66,11 +66,3 @@ Apply when authoring/reviewing Kubernetes manifests or Helm templates/values. Th
 ## Expected output
 
 Summarize the files and workload reviewed, assumptions that were confirmed or require user input, changes made, security and operational impact, validation commands and results, and any checks unavailable due to missing tools or cluster access.
-
-## Completion checklist
-
-- Target cluster version, workload intent, namespace, and relevant chart or overlay context were established or reported as unknown.
-- Each pod container has evidence-based CPU/memory requests and limits, and long-running containers have appropriate startup, readiness, and liveness checks.
-- Workloads use least-privilege security settings, appropriate metadata, and deliberate namespace and network boundaries.
-- Desired state remains declarative and image references are immutable or appropriately pinned.
-- Rendered configuration and available validations were reviewed; live changes were not performed without explicit approval.
