@@ -76,10 +76,8 @@ After editing, reread every changed file and inspect the final diff. Report the 
 
 ## Anti-patterns to avoid
 
-- Do not run install, upgrade, or clean targets as a syntax check.
 - Do not assume that `make -n` prevents every parse-time or explicitly forced recipe side effect; inspect the Makefiles and output.
 - Do not use broad recursive deletion, wildcards, or cleanup lists without validating their fully expanded targets.
-- Do not overwrite local configuration or private data while creating symlinks or local prerequisite files.
 - Do not bypass shared helpers without a concrete reason and equivalent safety checks.
 - Do not claim a workflow is idempotent, safe, or validated based only on reading its target name.
 - Do not make unrelated home-directory, package, shell, editor, SSH, or documentation changes.
@@ -93,7 +91,3 @@ Report:
 3. files changed and the reason for each change
 4. dry-run, syntax, or test commands executed and their results
 5. untested effects, unresolved assumptions, or risks requiring user approval
-
-## Success criteria
-
-The lifecycle change is complete when the affected target flow is understood end to end, local configuration and user data remain protected, cleanup targets are explicit and reviewed, repository conventions are preserved, and validation evidence accurately reflects what was and was not executed.
