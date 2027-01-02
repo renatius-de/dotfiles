@@ -34,7 +34,6 @@ Apply to `*.openapi.yaml`, `*.openapi.json`, `openapi.yaml`, `swagger.yaml`, and
 - Reuse `components/schemas`, `components/responses`, `components/parameters`, and `components/securitySchemes` instead of duplicating schema or response definitions inline.
 - Prefer `$ref` for all repeated structures, especially for common payloads, errors, pagination, pagination metadata, and shared security definitions.
 - Keep component names descriptive and domain-specific, for example `UserProfile`, `ErrorResponse`, `PaginationMeta`, or `BearerAuth`.
-- Do not duplicate request bodies or response payloads across multiple operations when a shared component can be reused.
 - Avoid creating deeply nested, redundant schemas when a reusable, smaller component is clearer and more maintainable.
 
 ## Spring Boot 4 and vendor extensions
@@ -56,7 +55,7 @@ Use the following extensions only when the consuming Spring Boot 4 integration e
 | `x-enum-description` | Enum schema as a map keyed by exact enum values, or the exact format required by the consumer. | Generated clients or documentation need descriptions for individual enum values. Every key must exist in the schema's `enum` array. |
 | `x-enum-varnames` | Enum schema as an array of strings, one entry per enum value in the same order as `enum`. | Generated clients or documentation need expressive member names for each enum value. The array length and order must exactly match the `enum` array. |
 
-- `x-enum-varnames` is an ordered array (not a map), with exactly one item per `enum` value in matching order. `x-enum-description` is a map keyed by exact enum values; both may coexist when needed.
+- `x-enum-varnames` and `x-enum-description` may coexist when needed.
 - Example of a valid enum metadata combination:
 
 ```yaml
@@ -78,25 +77,6 @@ components:
         DELETED: "The record has been deleted."
 ```
 
-```json
-{
-  "components": {
-    "schemas": {
-      "Status": {
-        "type": "string",
-        "enum": ["ACTIVE", "ARCHIVED", "DELETED"],
-        "x-enum-varnames": ["ACTIVE", "ARCHIVED", "DELETED"],
-        "x-enum-description": {
-          "ACTIVE": "The record is currently active.",
-          "ARCHIVED": "The record is archived and no longer editable.",
-          "DELETED": "The record has been deleted."
-        }
-      }
-    }
-  }
-}
-```
-
 - For pagination, versioning, and content negotiation, model the actual HTTP contract with standard fields: declare query or header parameters, media types under `content`, pagination schemas or response links where applicable, and explicit status codes. Vendor metadata must never be the only client-visible representation of behavior.
 - For security, use `components/securitySchemes`, operation-level `security`, and explicit scopes or roles. For auditing, use explicit audit schemas, read-only audit fields, and documented audit operations.
 - For errors, use reusable `components/responses` and error schemas with stable error codes and documented status codes. For validation, prefer `required`, `pattern`, `format`, `minLength`, `maximum`, `unevaluatedProperties`, and other applicable JSON Schema keywords.
@@ -114,8 +94,6 @@ components:
 ## Instructions for Copilot generation behavior
 
 - New endpoints need complete request bodies, responses, and relevant `4xx`/`5xx` handling. All created/edited endpoints need required fields, explicit status codes, and realistic examples; do not leave partial operations.
-- Use reusable components first; only inline definitions when they are truly local and not repeated elsewhere.
-- Keep all naming, casing, and status code usage consistent across the entire specification.
 - Do not introduce breaking API changes without explicit approval. Describe approved contract changes and their client impact in the change summary; do not use source comments as an approval mechanism.
 - Never remove or silently change existing endpoint contracts, required fields, or response semantics without calling out the risk and the reason.
 - Do not invent unsupported authentication schemes, custom response formats, or undocumented business rules.
@@ -123,8 +101,6 @@ components:
 
 ## Direct implementation rules
 
-- Use YAML unless the repository or existing project conventions explicitly require JSON.
-- Use `components` for all shared structures and `securitySchemes` for authentication configuration.
 - Define only the minimum required fields for each operation while preserving strong documentation and good examples.
 - Validate the final OpenAPI file for structural correctness before considering the work complete.
 - If a schema or endpoint is ambiguous, ask for clarification instead of guessing the contract.
