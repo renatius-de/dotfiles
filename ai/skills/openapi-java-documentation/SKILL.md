@@ -9,7 +9,7 @@ Use when creating/reviewing OpenAPI 3 docs for Java REST APIs using Spring MVC/W
 
 ## Goals
 
-Document the implemented HTTP contract accurately for consumers/client generators; keep controllers, DTOs, errors, and security consistent and tooling-compatible. State validation, nullability, examples, authorization, and failures without duplication or invented behavior.
+Document the implemented HTTP contract accurately for consumers/client generators; keep controllers, DTOs, errors, and security consistent and tooling-compatible. State validation, nullability, examples, authorization, and failures without duplication or invented behavior, using the smallest complete set of annotations and configuration for a reliable contract.
 
 Treat the generated OpenAPI document as the contract. An annotation is successful only when it produces the intended paths, operations, parameters, schemas, responses, and security metadata.
 
@@ -153,7 +153,6 @@ When the repository has no Java application, do not invent compile or runtime ev
 
 - Prefer explicit, consumer-oriented documentation over annotation density.
 - Keep descriptions concise but complete; explain constraints and behavior that a client must know.
-- Reuse schemas and responses instead of copy-pasting nearly identical definitions.
 - Preserve backward compatibility unless a breaking API change is explicitly approved.
 - Treat changing a property name, requiredness, enum value, format, status code, security requirement, or response shape as a contract change.
 - Keep generated documentation deterministic across environments.
@@ -176,7 +175,3 @@ Ask for clarification before documenting when any of these are unknown and mater
 ## Expected output
 
 A completed change includes accurate, integration-aligned Java metadata; complete operations/parameters/schemas/responses/security; realistic examples and reusable error docs; generated-document validation; and a concise report of unavailable checks, assumptions, and contract changes.
-
-## Final instruction
-
-Document the implemented Java HTTP API with the smallest complete set of OpenAPI 3 annotations and configuration needed for a reliable consumer contract. Keep the generated specification accurate, reusable, secure, compatible with the project's tooling, and validated before considering the work complete.
