@@ -6,59 +6,23 @@ applyTo: '**/*.{md,js,mjs,cjs,ts,tsx,jsx,py,java,cs,go,rb,php,rs,cpp,c,h,hpp}'
 
 # Update Documentation on Code Change
 
-## Overview
-
-Ensure documentation stays synchronized with code changes by automatically detecting when README.md,
-API documentation, configuration guides, and other documentation files need updates based on code
-modifications.
+Keep documentation synchronized with code: detect when README.md, API docs, configuration guides, and other docs need updates after code changes.
 
 ## Instruction Sections and Configuration
 
-The following parts of this section, `Instruction Sections and Configurable Instruction Sections`
-and `Instruction Configuration` are only relevant to THIS instruction file, and are meant to be a
-method to easily modify how the Copilot instructions are implemented. Essentially the two parts
-are meant to turn portions or sections of the actual Copilot instructions on or off, and allow for
-custom cases and conditions for when and how to implement certain sections of this document.
+Applies only to THIS file: toggles sections on/off and adds conditions.
 
 ### Instruction Sections and Configurable Instruction Sections
 
-There are several instruction sections in this document. The start of an instruction section is
-indicated by a level two header. Call this an **INSTRUCTION SECTION**.  Some instruction
-sections are configurable. Some are not configurable and will always be used.
-
-Instruction sections that ARE configurable are not required, and are subject to additional context
-and/or conditions. Call these **CONFIGURABLE INSTRUCTION SECTIONS**.
-
-**Configurable instruction sections** will have the section's configuration property appended to
-the level two header, wrapped in backticks (e.g., `apply-this`). Call this the
-**CONFIGURABLE PROPERTY**.
-
-The **configurable property** will be declared and defined in the **Instruction Configuration**
-portion of this section. They are booleans. If `true`, then apply, utilize, and/or follow the
-instructions in that section.
-
-Each **configurable instruction section** will also have a sentence that follows the section's
-level two header with the section's configuration details. Call this the **CONFIGURATION DETAIL**.
-
-The **configuration detail** is a subset of rules that expand upon the configurable instruction
-section. This allows for custom cases and/or conditions to be checked that will determine the final
-implementation for that **configurable instruction section**.
-
-Before resolving on how to apply a **configurable instruction section**, check the
-**configurable property** for a nested and/or corresponding `apply-condition`, and utilize the `apply-condition` when settling on the final approach for the **configurable instruction section**. By
-default the `apply-condition` for each **configurable property** is unset, but an example of a set
-`apply-condition` could be something like:
+- **INSTRUCTION SECTION**: a level-two header block. Non-configurable sections always apply.
+- **CONFIGURABLE INSTRUCTION SECTION**: optional section whose header ends with a backticked **CONFIGURABLE PROPERTY** (e.g., `apply-this`), a boolean declared in **Instruction Configuration**. If `true`, follow the section.
+- **CONFIGURATION DETAIL**: the sentence after a configurable header; extra rules/conditions that determine final implementation.
+- Before applying a configurable section, check its property's nested `apply-condition` (default: unset) and use it to settle the final approach. Example:
 
     - **apply-condition** :
       ` this.parent.property = (git.branch == "master") ? this.parent.property = true : this.parent.property = false; `
 
-The sum of all the **constant instructions sections**, and **configurable instruction sections**
-will determine the complete instructions to follow. Call this the **COMPILED INSTRUCTIONS**.
-
-The **compiled instructions** are dependent on the configuration. Each instruction section
-included in the **compiled instructions** will be interpreted and utilized AS IF a separate set
-of instructions that are independent of the entirety of this instruction file. Call this the
-**FINAL PROCEDURE**.
+- **COMPILED INSTRUCTIONS**: sum of all constant and configurable sections. Treat them AS IF a standalone instruction set independent of the rest of this file (**FINAL PROCEDURE**).
 
 ### Instruction Configuration
 
@@ -81,33 +45,20 @@ of instructions that are independent of the entirety of this instruction file. C
 - **apply-git-integration** : false
   - **apply-condition** : unset
 
-<!--
-| Configuration Property         | Default | Description                                                                 | When to Enable/Disable                                      |
-|-------------------------------|---------|-----------------------------------------------------------------------------|-------------------------------------------------------------|
-| apply-doc-file-structure      | true    | Ensures documentation follows a consistent file structure.                  | Disable if you want to allow free-form doc organization.    |
-| apply-doc-verification        | true    | Verifies that documentation matches code changes.                           | Disable if verification is handled elsewhere.               |
-| apply-doc-quality-standard    | true    | Enforces documentation quality standards.                                   | Disable if quality standards are not required.              |
-| apply-automation-tooling      | true    | Uses automation tools to update documentation.                              | Disable if you prefer manual documentation updates.         |
-| apply-doc-patterns            | true    | Applies common documentation patterns and templates.                        | Disable for custom or unconventional documentation styles.  |
-| apply-best-practices          | true    | Enforces best practices in documentation.                                   | Disable if best practices are not a priority.               |
-| apply-validation-commands     | true    | Runs validation commands to check documentation correctness.                 | Disable if validation is not needed.                        |
-| apply-maintenance-schedule    | true    | Schedules regular documentation maintenance.                                | Disable if maintenance is managed differently.              |
-| apply-git-integration         | false   | Integrates documentation updates with Git workflows.                        | Enable if you want automatic Git integration.               |
--->
 ## When to Update Documentation
 
 ### Trigger Conditions
 
-Automatically check if documentation updates are needed when:
+Check whether docs need updating when:
 
-- New features or functionality are added
-- API endpoints, methods, or interfaces change
-- Breaking changes are introduced
+- Features added
+- APIs/endpoints/methods/interfaces change
+- Breaking changes
 - Dependencies or requirements change
-- Configuration options or environment variables are modified
-- Installation or setup procedures change
-- Command-line interfaces or scripts are updated
-- Code examples in documentation become outdated
+- Config options or environment variables change
+- Installation/setup procedures change
+- CLIs or scripts change
+- Doc code examples become outdated
 
 ## Documentation Update Rules
 
@@ -115,101 +66,42 @@ Automatically check if documentation updates are needed when:
 
 **Always update README.md when:**
 
-- Adding new features or capabilities
-  - Add feature description to "Features" section
-  - Include usage examples if applicable
-  - Update table of contents if present
-
-- Modifying installation or setup process
-  - Update "Installation" or "Getting Started" section
-  - Revise dependency requirements
-  - Update prerequisite lists
-
-- Adding new CLI commands or options
-  - Document command syntax and examples
-  - Include option descriptions and default values
-  - Add usage examples
-
-- Changing configuration options
-  - Update configuration examples
-  - Document new environment variables
-  - Update config file templates
+- Adding features: add to "Features", with usage examples and table-of-contents entry if present
+- Modifying installation/setup: update "Installation"/"Getting Started", dependency requirements, prerequisites
+- Adding CLI commands/options: document syntax, option descriptions, defaults, examples
+- Changing configuration: update config examples and templates, document new environment variables
 
 ### API Documentation Updates
 
 **Sync API documentation when:**
 
-- New endpoints are added
-  - Document HTTP method, path, parameters
-  - Include request/response examples
-  - Update OpenAPI/Swagger specs
-
-- Endpoint signatures change
-  - Update parameter lists
-  - Revise response schemas
-  - Document breaking changes
-
-- Authentication or authorization changes
-  - Update authentication examples
-  - Revise security requirements
-  - Update API key/token documentation
+- New endpoints: document HTTP method, path, parameters; add request/response examples; update OpenAPI/Swagger specs
+- Endpoint signatures change: update parameters and response schemas; document breaking changes
+- Authentication/authorization changes: update auth examples, security requirements, API key/token docs
 
 ### Code Example Synchronization
 
 **Verify and update code examples when:**
 
-- Function signatures change
-  - Update all code snippets using the function
-  - Verify examples still compile/run
-  - Update import statements if needed
-
-- API interfaces change
-  - Update example requests and responses
-  - Revise client code examples
-  - Update SDK usage examples
-
-- Best practices evolve
-  - Replace outdated patterns in examples
-  - Update to use current recommended approaches
-  - Add deprecation notices for old patterns
+- Function signatures change: update all snippets using the function, verify they compile/run, update imports
+- API interfaces change: update example requests/responses, client code, SDK usage
+- Best practices evolve: replace outdated patterns with current recommended approaches; add deprecation notices for old patterns
 
 ### Configuration Documentation
 
 **Update configuration docs when:**
 
-- New environment variables are added
-  - Add to .env.example file
-  - Document in README.md or docs/configuration.md
-  - Include default values and descriptions
-
-- Config file structure changes
-  - Update example config files
-  - Document new options
-  - Mark deprecated options
-
-- Deployment configuration changes
-  - Update Docker/Kubernetes configs
-  - Revise deployment guides
-  - Update infrastructure-as-code examples
+- New environment variables: add to .env.example, document in README.md or docs/configuration.md with defaults and descriptions
+- Config file structure changes: update example configs, document new options, mark deprecated options
+- Deployment configuration changes: update Docker/Kubernetes configs, deployment guides, infrastructure-as-code examples
 
 ### Migration and Breaking Changes
 
 **Create migration guides when:**
 
-- Breaking API changes occur
-  - Document what changed
-  - Provide before/after examples
-  - Include step-by-step migration instructions
-
-- Major version updates
-  - List all breaking changes
-  - Provide upgrade checklist
-  - Include common migration issues and solutions
-
-- Deprecating features
-  - Mark deprecated features clearly
-  - Suggest alternative approaches
-  - Include timeline for removal
+- Breaking API changes: document what changed, before/after examples, step-by-step migration
+- Major version updates: list all breaking changes, upgrade checklist, common migration issues and solutions
+- Deprecating features: mark clearly, suggest alternatives, include removal timeline
 
 ## Documentation File Structure `apply-doc-file-structure`
 
@@ -265,22 +157,13 @@ If `apply-doc-verification == true`, then apply the following configurable instr
 **Check documentation completeness:**
 
 1. All new public APIs are documented
-2. Code examples compile and run
-3. Links in documentation are valid
-4. Configuration examples are accurate
+2. Code examples compile/run and match current implementation
+3. Internal/external links are valid
+4. Configuration examples are accurate (validate against schemas)
 5. Installation steps are current
 6. README.md reflects current state
 
 ### Documentation Tests
-
-**Include documentation validation:**
-
-#### Example Tasks
-
-- Verify code examples in docs compile/run
-- Check for broken internal/external links
-- Validate configuration examples against schemas
-- Ensure API examples match current implementation
 
     ```bash
     # Example validation commands
@@ -295,11 +178,8 @@ If `apply-doc-quality-standard == true`, then apply the following configurable i
 
 ### Writing Guidelines
 
-- Use clear, concise language
-- Include working code examples
-- Provide both basic and advanced examples
-- Use consistent terminology
-- Include error handling examples
+- Use clear, concise language and consistent terminology
+- Include working code examples: basic and advanced, with error handling
 - Document edge cases and limitations
 
 ### Code Example Format
@@ -351,34 +231,15 @@ If `apply-automation-tooling == true`, then apply the following configurable ins
 
 ### Documentation Generation
 
-**Use automated tools when available:**
-
-#### Automated Tool Examples
-
-- JSDoc/TSDoc for JavaScript/TypeScript
-- Sphinx/pdoc for Python
-- Javadoc for Java
-- xmldoc for C#
-- godoc for Go
-- rustdoc for Rust
+**Use automated tools when available:** JSDoc/TSDoc (JS/TS), Sphinx/pdoc (Python), Javadoc (Java), xmldoc (C#), godoc (Go), rustdoc (Rust).
 
 ### Documentation Linting
 
-**Validate documentation with:**
-
-- Markdown linters (markdownlint)
-- Link checkers (markdown-link-check)
-- Spell checkers (cspell)
-- Code example validators
+**Validate documentation with:** markdownlint, markdown-link-check, cspell, code example validators.
 
 ### Pre-update Hooks
 
-**When the project already uses pre-commit hooks, include checks for:**
-
-- Documentation build succeeds
-- No broken links
-- Code examples are valid
-- Changelog entry exists for changes
+**When the project already uses pre-commit hooks, include checks for:** docs build succeeds, no broken links, valid code examples, changelog entry exists.
 
 ## Common Documentation Patterns `apply-doc-patterns`
 
@@ -439,25 +300,13 @@ If `apply-doc-patterns == true`, then apply the following configurable instructi
 
 If `apply-best-practices == true`, then apply the following configurable instruction section.
 
-### Do's
-
-- ✅ Update documentation in the same commit as code changes
-- ✅ Include before/after examples for changes to be reviewed before applying
-- ✅ Test code examples before committing
-- ✅ Use consistent formatting and terminology
-- ✅ Document limitations and edge cases
-- ✅ Provide migration paths for breaking changes
-- ✅ Keep documentation DRY (link instead of duplicating)
-
-### Don'ts
-
-- ❌ Commit code changes without updating documentation
-- ❌ Leave outdated examples in documentation
-- ❌ Document features that don't exist yet
-- ❌ Use vague or ambiguous language
-- ❌ Forget to update changelog
-- ❌ Ignore broken links or failing examples
-- ❌ Document implementation details users don't need
+- Update documentation and changelog in the same commit as code changes
+- Include before/after examples for changes to be reviewed before applying
+- Test code examples before committing; fix broken links and failing examples
+- Use consistent formatting
+- Keep documentation DRY (link instead of duplicating)
+- Don't document features that don't exist yet
+- Don't document implementation details users don't need
 
 ## Validation Example Commands `apply-validation-commands`
 
@@ -493,45 +342,23 @@ If `apply-git-integration == true`, then apply the following configurable instru
 
 ### Pull Request Requirements
 
-**Documentation must be updated in the same PR as code changes:**
-
-- Document new features in the feature PR
-- Update examples when code changes
-- Add changelog entries with code changes
-- Update API docs when interfaces change
+**Documentation (new features, examples, changelog entries, API docs) must be updated in the same PR as code changes.**
 
 ### Documentation Review
 
-**During code review, verify:**
-
-- Documentation accurately describes the changes
-- Examples are clear and complete
-- No undocumented breaking changes
-- Changelog entry is appropriate
-- Migration guides are provided if needed
+**During code review, verify:** docs accurately describe the changes, examples are clear and complete, no undocumented breaking changes, changelog entry is appropriate, migration guides provided if needed.
 
 ## Review Checklist
 
-Before considering documentation complete, and concluding on the **final procedure**:
+Before concluding on the **final procedure**:
 
-- [ ] **Compiled instructions** are based on the sum of **constant instruction sections** and
+- [ ] **Compiled instructions** are the sum of **constant instruction sections** and
 **configurable instruction sections**
-- [ ] README.md reflects current project state
-- [ ] All new features are documented
-- [ ] Code examples are tested and work
-- [ ] API documentation is complete and accurate
-- [ ] Configuration examples are up to date
-- [ ] Breaking changes are documented with migration guide
-- [ ] CHANGELOG.md is updated
-- [ ] Links are valid and not broken
-- [ ] Installation instructions are current
-- [ ] Environment variables are documented
+- [ ] Every item in "Before Applying Changes" passes, plus: all new features documented, breaking changes have migration guide, CHANGELOG.md updated, environment variables documented
 
 ## Updating Documentation on Code Change GOAL
 
 - Keep documentation close to code when possible
 - Use documentation generators for API reference
-- Maintain living documentation that evolves with code
-- Consider documentation as part of feature completeness
-- Review documentation in code reviews
+- Maintain living documentation; treat it as part of feature completeness
 - Make documentation easy to find and navigate
