@@ -20,7 +20,7 @@ Do not assume a file is correct just because it exists. Check actual content, pu
 
 ### 2. Improve content quality
 
-Adjust content only to improve correctness or maintainability: remove duplication, clarify tasks and triggers, remove vague or speculative claims, keep scope/workflow/validation explicit, and preserve each asset's unique intent. Use concise, direct English; prefer focused files over bloated or duplicated ones.
+Adjust content only to improve correctness or maintainability: remove duplication, clarify tasks and triggers, remove vague or speculative claims, keep scope/workflow/validation explicit, and preserve each asset's unique intent. Use concise, direct English and write generated text in English unless asked otherwise; prefer focused files over bloated or duplicated ones.
 
 ### 3. Standardize naming
 
@@ -64,11 +64,3 @@ After edits/renames, reread changed files; check frontmatter, naming, structure,
 ## Do not
 
 Avoid legacy names when a clearer standard exists, strongly overlapping assets, speculative content, missing `name` or malformed frontmatter, unrelated changes, and workflow steps unsupported by repository usage.
-
-## Quality standard
-
-Favor clear, consistent, maintainable assets; write generated text in English unless asked otherwise. Prefer precise improvements and treat naming, metadata, and verification as required.
-
-## Completion checklist
-
-Confirm all relevant files were reviewed; naming/metadata are consistent; content is concise, purposeful, and free of reducible redundancy; and every changed file was reread and validated.
