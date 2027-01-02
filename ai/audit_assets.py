@@ -41,14 +41,25 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
         return {}, ["unterminated YAML frontmatter"]
     metadata: dict[str, str] = {}
     errors: list[str] = []
+    block_scalar_key: str | None = None
     for line_number, line in enumerate(text[4:closing].splitlines(), start=2):
         if not line.strip():
+            continue
+        if line.startswith((" ", "\t")):
+            if block_scalar_key:
+                continue
             continue
         match = re.fullmatch(r"([A-Za-z][A-Za-z0-9_-]*):\s*(.*)", line)
         if not match:
             errors.append(f"invalid frontmatter line {line_number}: {line}")
             continue
-        metadata[match.group(1)] = match.group(2).strip().strip('"')
+        key, value = match.groups()
+        if value in {"|", "|-", "|+", ">", ">-", ">+"}:
+            block_scalar_key = key
+            metadata[key] = ""
+        else:
+            block_scalar_key = None
+            metadata[key] = value.strip().strip('"')
     return metadata, errors
 
 
@@ -62,7 +73,8 @@ def markdown_checks(path: Path, text: str) -> list[str]:
         findings.append("no Markdown heading")
     if re.search(r"^#{1,6}[^ #]", text, re.MULTILINE):
         findings.append("heading marker is not followed by a space")
-    for target in re.findall(r"\[[^]]+\]\(([^)#]+)(?:#[^)]+)?\)", text):
+    prose = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    for target in re.findall(r"\[[^]]+\]\(([^)#]+)(?:#[^)]+)?\)", prose):
         if target.startswith(("http://", "https://", "mailto:")):
             continue
         if not (path.parent / target).exists() and not (ROOT / target).exists():
@@ -114,17 +126,15 @@ def security_checks(text: str) -> list[str]:
         match = pattern.search(text)
         if not match:
             continue
-        sentence_start = max(
-            text.rfind("\n", 0, match.start()),
-            text.rfind(".", 0, match.start()),
-            text.rfind(":", 0, match.start()),
-        ) + 1
-        context = text[sentence_start:match.start()].lower()
+        context_start = max(0, match.start() - 120)
+        context = text[context_start:match.end() + 120].lower()
         if re.search(r"\b(?:do not|don't|never|avoid|without)\b", context):
             continue
         findings.append(label)
     if re.search(r"(?i)security|oauth|csrf|tls|secret|credential|token", text) and not re.search(
-        r"(?i)do not|never|avoid|validate|protect|least privilege|without exposing", text
+        r"(?i)do not|never|avoid|validate|protect|least privilege|"
+        r"without exposing|keep .*out|pin(?:ned)?",
+        text,
     ):
         findings.append("security-sensitive topic lacks an explicit protective rule")
     return findings

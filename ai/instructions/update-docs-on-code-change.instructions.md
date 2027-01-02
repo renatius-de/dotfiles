@@ -1,4 +1,5 @@
 ---
+name: update-docs-on-code-change
 description: 'Automatically update README.md and documentation files when application code changes require documentation updates'
 applyTo: '**/*.{md,js,mjs,cjs,ts,tsx,jsx,py,java,cs,go,rb,php,rs,cpp,c,h,hpp}'
 ---
@@ -157,8 +158,6 @@ Automatically check if documentation updates are needed when:
 
 **Verify and update code examples when:**
 
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - Function signatures change
   - Update all code snippets using the function
   - Verify examples still compile/run

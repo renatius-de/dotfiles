@@ -24,4 +24,4 @@ Inspect every `*.instructions.md` recursively under `.github/instructions/` and 
 
 ## Release
 
-Create a new branch from `main`, commit only the changes for this task with a clear message, push the branch, and open a Pull Request targeting `main`. Do not discard unrelated work. If the worktree has conflicting changes, stop and ask how to proceed. Report the branch, commit, PR link, changed files, validation results, and any remaining limitations. Do not claim an operation succeeded unless verified.
+Ask the user to confirm before creating a branch, pushing, or opening a PR; follow any user instruction to stay on an existing branch or not push. Once confirmed, create a new branch from `main`, commit only the changes for this task with a clear message, push the branch, and open a Pull Request targeting `main`. Do not discard unrelated work. If the worktree has conflicting changes, stop and ask how to proceed. Report the branch, commit, PR link, changed files, validation results, and any remaining limitations. Do not claim an operation succeeded unless verified.

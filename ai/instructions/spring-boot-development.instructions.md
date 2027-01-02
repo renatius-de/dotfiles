@@ -1,16 +1,15 @@
 ---
+name: spring-boot-development
 description: 'Guidelines for building Spring Boot base applications'
 applyTo: '**/*.java'
 ---
 
 # Spring Boot Development
 
-Apply these instructions only when the project uses Spring Boot. For Kotlin projects, see `kotlin-springboot`.
+Apply these instructions only when the project uses Spring Boot. For broader implementation and review workflows, also use the `java-spring-boot` skill.
 
 ## General Instructions
 
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 - Make only high confidence suggestions when reviewing code changes.
 - Write code with good maintainability practices, including comments on why certain design decisions were made.
 - Handle edge cases and write clear exception handling.

@@ -36,8 +36,8 @@ Applies to repository Makefiles and `.mk` files, including installation logic, h
 ## Verification
 
 - Run the narrowest relevant check; use `make -n` when a safe dry run can inspect the affected flow.
-- Inspect expanded `install` commands for prerequisites before use and preservation of local content; verify symlink creation uses `ln -sf` after parent `mkdir -p`; ensure `clean` cannot remove protected paths or key contents; confirm root/module install compatibility.
-- After creating or editing this instruction file, read `.github/instructions/makefile-standards.instructions.md` back from disk and explicitly verify that the protected paths, install prerequisites, cleanup prohibition, and validation requirements are all present and correct.
+- Inspect expanded `install` commands for prerequisites and preservation of local content; verify `ln -sf` follows parent `mkdir -p`, `clean` cannot remove protected paths or key contents, and root/module install remains compatible.
+- After creating or editing this file, read it back from disk and verify the protected paths, install prerequisites, cleanup prohibition, and validation requirements are present and correct.
 
 ## Maintenance standard
 

@@ -6,6 +6,7 @@ description: "Safely identify, update, and verify direct Maven and Gradle depend
 # Update Direct Maven and Gradle Dependencies
 
 Use when reviewing/updating direct dependencies in Maven POMs, Gradle Groovy/Kotlin build files, or version catalogs. Keep them current and secure without changing build behavior or accidentally editing transitives.
+Repository build-file policy is defined in `../../instructions/maven-gradle-build-configuration.instructions.md`; vulnerability, directness, and update rules are defined in `../../instructions/maven-gradle-dependency-updates.instructions.md`.
 
 ## Scope and non-negotiable boundary
 

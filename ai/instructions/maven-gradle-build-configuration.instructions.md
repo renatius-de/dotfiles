@@ -9,6 +9,7 @@ applyTo: '**/pom.xml,**/*.gradle,**/*.gradle.kts,**/settings.gradle,**/settings.
 ## Scope
 
 Use when editing Maven POMs, Gradle build and settings scripts, build properties, version catalogs, or wrapper configuration. Follow more specific repository guidance for dependency updates.
+For dependency update work, also follow `maven-gradle-dependency-updates.instructions.md` and the `direct-dependency-update` skill.
 
 ## Required behavior
 
