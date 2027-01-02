@@ -1,0 +1,1 @@
+../../ai/instructions/git-configuration.instructions.md
