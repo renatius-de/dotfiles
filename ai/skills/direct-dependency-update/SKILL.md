@@ -5,7 +5,7 @@ description: "Safely identify, update, and verify direct Maven and Gradle depend
 
 # Update Direct Maven and Gradle Dependencies
 
-Use when reviewing/updating direct dependencies in Maven POMs, Gradle Groovy/Kotlin build files, or version catalogs. Keep them current and secure without changing build behavior or accidentally editing transitives.
+Use when reviewing/updating direct dependencies in Maven POMs, Gradle Groovy/Kotlin build files, or version catalogs, without changing build behavior.
 Repository build-file policy is defined in `../../instructions/maven-gradle-build-configuration.instructions.md`; vulnerability, directness, and update rules are defined in `../../instructions/maven-gradle-dependency-updates.instructions.md`.
 
 ## Scope and non-negotiable boundary
@@ -56,9 +56,7 @@ Record each candidate with its declaration file, configuration or scope, coordin
 
 ### 3. Establish a pre-update security baseline
 
-Before every update, scan the relevant module and lockfile/resolved graph without exposing secrets.
-
-Use the security tooling already configured by the project. Supported approaches include:
+Before every update, scan the relevant module and lockfile/resolved graph using the project's configured security tooling:
 
 - Maven OWASP Dependency-Check, for example `mvn dependency-check:aggregate` or the project's configured verification task
 - Gradle OWASP Dependency-Check, for example `./gradlew dependencyCheckAnalyze`
@@ -88,9 +86,8 @@ For each direct dependency candidate:
 - check release notes, migration guides, deprecations, required Java or framework versions, changed defaults, and known CVEs
 - identify whether the update is patch, minor, or major according to the dependency's versioning policy
 - inspect the project's usage, configuration, tests, and public API boundaries for affected behavior
-- update one dependency or one tightly coupled, documented set at a time
-- for major updates, use an explicit staged plan: update to the latest compatible minor line, migrate deprecated APIs, run focused checks, then evaluate the next major line
-- do not combine unrelated major updates merely to reduce the number of edits
+- update one dependency or one tightly coupled, documented set at a time; never combine unrelated major updates
+- for major updates, use a staged plan: update to the latest compatible minor line, migrate deprecated APIs, run focused checks, then evaluate the next major line
 - preserve lockfiles and dependency verification metadata according to existing project practice
 
 Ask for approval before applying a major update when it changes public APIs, runtime requirements, persistence behavior, security configuration, or build-system compatibility and the project does not already establish that migration path.
@@ -114,25 +111,20 @@ After each update, before another dependency, run the narrowest relevant checks:
 4. Inspect the resolved graph with `mvn dependency:tree` or `./gradlew dependencies` and confirm that only the intended direct declaration changed.
 5. Check for lockfile, dependency-verification, generated metadata, or reproducibility changes required by the existing build workflow.
 
-Use wrapper commands and repository-provided tasks. Do not download arbitrary tools or bypass verification, TLS checks, signature checks, or dependency locking to make a build pass.
+Use wrapper commands and repository-provided tasks. Do not download arbitrary tools or bypass wrappers, verification, TLS/signature checks, dependency locking, or repository security controls to make a build pass.
 
 ### 8. Run the mandatory post-update vulnerability scan
 
-Run the same security scanner used for the baseline after every dependency update, even when compilation and tests pass. Examples include:
-
-- `mvn dependency-check:aggregate` for a configured Maven OWASP Dependency-Check workflow
-- `./gradlew dependencyCheckAnalyze` for a configured Gradle OWASP Dependency-Check workflow
-- `snyk test` for a configured Snyk workflow
-- the repository's GitHub Dependabot or CI security check when that is the established verification path
+Run the same scanner as the baseline (step 3 commands) after every dependency update, even when compilation and tests pass.
 
 Compare the post-update result with the baseline. Confirm that the targeted CVE is resolved or reduced as expected, that no new critical or high-severity vulnerability was introduced, and that the result covers the affected module. A clean build is not evidence of a clean vulnerability scan.
 
 If a vulnerability remains:
 
 - prioritize a compatible direct-dependency update for critical and high-severity findings
-- determine whether the remaining finding is direct or transitive and preserve that classification
-- do not suppress, force, exclude, or override a transitive vulnerability without explicit approval and a documented rationale
-- document affected versions, exploitability or reachability evidence, compensating controls, owner, expiry or review date, and the issue or advisory reference for any approved exception
+- determine whether the finding is direct or transitive and preserve that classification
+- do not suppress, force, exclude, or override a transitive vulnerability without explicit approval and a documented, time-bounded exception with an accountable owner
+- document for any approved exception: affected versions, exploitability or reachability evidence, compensating controls, owner, expiry or review date, issue or advisory reference
 - report unavailable scanner data, rate limits, offline databases, and false-positive review needs instead of claiming resolution
 
 ### 9. Review and report
@@ -150,25 +142,8 @@ Report each updated direct dependency with its declaration location, old and new
 
 ## Decision rules
 
-- Direct dependency declarations are the only editable dependency surface by default.
-- A transitive dependency is not an update target unless the user explicitly promotes it to a direct dependency.
-- Prefer the smallest compatible update that resolves the issue and preserves the build contract.
 - Treat critical and high CVEs as priority work, but never bypass compatibility, integrity, or verification controls.
-- Treat major updates as migrations, not routine version replacements.
-- Preserve existing BOMs, platforms, catalogs, lockfiles, dependency verification, repositories, and plugin conventions.
 - Ask for clarification when ownership, version source, directness, compatibility, scanner coverage, or exception authority is materially unclear.
-- Never expose secrets or claim a vulnerability is fixed without post-update scan evidence.
-
-## Anti-patterns to avoid
-
-- Do not add a transitive dependency directly only to silence a scanner.
-- Do not use Maven dependency-management overrides or Gradle forced versions as an unapproved substitute for a direct update.
-- Do not update every dependency returned by an update report without classifying ownership, directness, compatibility, and risk.
-- Do not skip the vulnerability scan before or after an update.
-- Do not treat a passing compile or test suite as proof that known CVEs are resolved.
-- Do not suppress a vulnerability without a documented, time-bounded exception and an accountable owner.
-- Do not combine unrelated major upgrades or skip release notes and migration guides.
-- Do not bypass wrappers, lockfiles, dependency verification, TLS validation, signatures, or repository security controls.
 
 ## Expected output
 
@@ -186,16 +161,3 @@ Report results in this order:
    - Build and focused-test commands, dependency-graph comparison, lockfile or verification changes, and post-update scan comparison.
 6. **Exceptions and remaining risks**
    - Unresolved vulnerabilities, documented exceptions, unavailable checks, assumptions, and follow-up owners.
-
-## Success criteria
-
-The update is successful only when:
-
-- every changed dependency was explicitly direct or explicitly approved for promotion to direct
-- no transitive dependency was silently added, overridden, forced, or changed in a build configuration
-- the baseline and post-update vulnerability scans were run and compared for every update
-- critical and high-severity findings were resolved, escalated, or documented with an approved exception
-- compatible updates preserve build, test, runtime, and public API behavior
-- major updates follow a staged migration plan with release-note evidence
-- lockfiles and dependency-verification metadata remain consistent with repository practice
-- the final report distinguishes verified results from unavailable checks and unresolved risks
