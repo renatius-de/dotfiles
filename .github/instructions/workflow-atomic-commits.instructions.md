@@ -1,0 +1,1 @@
+../../ai/instructions/workflow-atomic-commits.instructions.md
