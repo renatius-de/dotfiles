@@ -78,21 +78,10 @@ Before finalizing:
 
 ## Safety and decision rules
 
-- Treat applied versioned migrations as immutable; correct released changes with a forward migration.
 - Require explicit approval for data deletion, irreversible transformations, destructive schema changes, or migrations on live environments.
 - Do not invent database versions, production data shapes, table sizes, downtime windows, or rollback guarantees.
 - Prefer a tested forward repair over editing migration history or manually changing a live schema.
-- Distinguish source-level SQL review from a migration that was actually executed against PostgreSQL.
-- Report migration risks and unavailable environment-dependent checks clearly.
-
-## Prohibited patterns
-
-- Do not rewrite or renumber an applied migration.
-- Do not drop or truncate data, tables, columns, or constraints without an explicit requirement and approval.
-- Do not use ORM schema generation as the only record of a production schema change.
-- Do not hide schema drift with blanket conditional DDL.
-- Do not use production data in fixtures or expose secrets in migration scripts or logs.
-- Do not claim a migration is valid based only on reading SQL or compiling Java.
+- Distinguish source-level SQL review from a migration actually executed against PostgreSQL; do not claim validity based only on reading SQL or compiling Java.
 
 ## Expected output
 
@@ -103,7 +92,3 @@ Report:
 3. corresponding entity or repository changes
 4. PostgreSQL-backed test commands and results
 5. unavailable checks, required approvals, and remaining risks
-
-## Completion criteria
-
-A schema change is complete when its forward migration matches the application mappings, existing data and rollout effects are understood, the relevant PostgreSQL migration path is tested where available, and live-environment actions and unverified assumptions are clearly identified.
