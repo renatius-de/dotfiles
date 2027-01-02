@@ -27,17 +27,17 @@ Before editing or reviewing:
 - Read the affected schema, existing data assumptions, application mappings and queries, neighboring changesets, and database tests.
 - Determine whether the change must support existing installations, rolling application deployments, multiple database engines, or particular data volumes.
 - Check whether the candidate changeset may already have been deployed. Treat deployment records and repository history as evidence; when deployment status cannot be established, do not assume the changeset is safe to edit.
-- Ask for missing business rules, rollout constraints, or approval for data loss and destructive operations instead of inventing them.
+- Ask for missing business rules, rollout constraints, or approval for data loss and destructive operations; do not invent them.
 
 ### 2. Author focused, stable changesets
 
-- Make each changeset one logical, reviewable database change. Split independent schema changes, long-running data work, and expand-and-contract rollout stages when doing so improves safety or deployment control.
+- Make each changeset one logical, reviewable database change. Split independent schema changes, long-running data work, and expand-and-contract stages when that improves safety or deployment control.
 - Give each changeset an immutable, unique, traceable `id` and `author`; follow the repository's naming and authorship conventions. Remember that Liquibase identifies a changeset using its `id`, `author`, and changelog file path.
-- Never edit, rename, move, or renumber a changeset that may have been deployed. Add a new corrective changeset. If an undeployed changeset is being revised, first verify its deployment status and follow repository policy.
-- Preserve include ordering and changelog paths; changing a path can affect changeset identity. Do not reorder or relocate changelogs without understanding the effect on deployed databases.
+- Never edit, rename, move, or renumber a possibly deployed changeset; add a new corrective changeset. Before revising an undeployed changeset, verify its deployment status and follow repository policy.
+- Preserve include ordering and changelog paths (a path change can alter changeset identity); do not reorder or relocate changelogs without understanding the effect on deployed databases.
 - Use `runOnChange`, `runAlways`, `validCheckSum`, and similar checksum or rerun controls only when the intended repeat behavior is understood, justified, and consistent with project policy. They are not general fixes for editing deployed changesets or checksum errors.
 - Prefer native Liquibase change types when they clearly express the operation and are supported by the configured Liquibase/database versions. Use database-specific SQL when required, and make its dialect and portability limits explicit.
-- Keep each changeset deterministic and narrow. Avoid hidden environment-specific values, unbounded data transformations, and broad conditional DDL that masks unexpected schema drift.
+- Keep changesets deterministic and narrow. Avoid hidden environment-specific values, unbounded data transformations, and broad conditional DDL that masks unexpected schema drift.
 
 ### 3. Evolve schema and data safely
 
@@ -60,9 +60,9 @@ Before editing or reviewing:
 
 - For each changeset, assess whether rollback is safe, complete, and meaningful for both schema and data.
 - Provide an explicit rollback when the operation can be reversed without losing user data or violating application invariants. Use the repository's established rollback style and verify that it reverses the intended change.
-- Do not claim that a destructive rollback is safe merely because Liquibase can execute its statements. Consider data written after deployment, transformed values, dependencies, and mixed application versions.
+- Do not call a destructive rollback safe merely because Liquibase can execute it. Consider data written after deployment, transformed values, dependencies, and mixed application versions.
 - If a safe rollback is not possible or not appropriate, document why and identify the forward-fix or recovery approach. Treat irreversible data changes as a deliberate operational decision, not an implicit rollback policy.
-- Do not run rollback against a shared or production database without explicit authorization. Validate rollback behavior in an isolated database when feasible.
+- Validate rollback in an isolated database when feasible (never against a shared or production database without explicit authorization, per Scope and safety).
 
 ### 6. Review existing or proposed changesets
 
@@ -79,7 +79,7 @@ Review the full changelog context and report actionable findings. Check:
 - **Execution and validation:** Are format, syntax, Liquibase/database feature support, include order, and relevant tests or update output validated?
 - **Scope hygiene:** Are credentials, production data, unrelated changes, and undocumented environment-specific behavior absent?
 
-Prioritize findings by deployment impact. For each finding, identify the changeset and affected object or operation, explain the concrete failure mode, and recommend a specific correction. Separate verified defects from questions or risks that depend on unavailable deployment or database evidence.
+Prioritize by deployment impact. For each finding, identify the changeset and affected object or operation, explain the concrete failure mode, and recommend a specific correction. Separate verified defects from questions or risks that depend on unavailable deployment or database evidence.
 
 ### 7. Validate using the repository's tooling
 
@@ -87,7 +87,7 @@ Prioritize findings by deployment impact. For each finding, identify the changes
 - Validate changelog parsing and, where available, generate or inspect the SQL for the actual target database and selected contexts/labels.
 - Run migration tests against an isolated database using the supported engine/version. Test both a fresh installation and an upgrade from the prior supported schema when both paths are in scope.
 - Verify representative existing data, constraints, application compatibility, and rollback or forward-fix behavior relevant to the change.
-- Review generated SQL for lock, transaction, dialect, and destructive-operation implications. Generated SQL is not proof that the migration succeeded on the target database.
+- Review generated SQL for lock, transaction, dialect, and destructive-operation implications; it is not proof the migration succeeded on the target database.
 - Do not use `clearCheckSums`, manual changelog-table edits, or similar repair mechanisms as a routine response to a checksum mismatch. Diagnose deployment history and follow the project's controlled repair process.
 - If the target database, version, or environment is unavailable, state which checks could not be run and do not claim database-backed validation.
 
@@ -99,4 +99,4 @@ For review, report findings first, ordered by severity, with changeset identity,
 
 ## Completion criteria
 
-A migration task is complete when changeset identity and deployment history are preserved, the schema/data and rollout effects are understood, rollback or forward-fix behavior is explicit, repository-appropriate validation has been run where available, and unresolved risks are clearly reported.
+Complete when changeset identity and deployment history are preserved, schema/data and rollout effects are understood, rollback or forward-fix behavior is explicit, available repository-appropriate validation has run, and unresolved risks are reported.
