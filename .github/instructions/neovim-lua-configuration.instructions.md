@@ -1,0 +1,1 @@
+../../ai/instructions/neovim-lua-configuration.instructions.md
