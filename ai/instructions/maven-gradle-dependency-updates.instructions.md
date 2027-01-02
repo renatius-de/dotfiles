@@ -10,8 +10,6 @@ For dependency maintenance in Maven POMs, Gradle build files, and version catalo
 
 ## Project coding style and imports
 
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## Scope and direct-dependency boundary
 
