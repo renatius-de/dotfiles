@@ -1,7 +1,7 @@
 ---
 name: prompt-file-authoring
-description: 'Guidelines for creating high-quality prompt files for GitHub Copilot'
-applyTo: '**/*.prompt.md'
+description: "Guidelines for creating high-quality prompt files for GitHub Copilot"
+applyTo: "**/*.prompt.md"
 ---
 
 # Copilot Prompt Files Guidelines
@@ -28,13 +28,13 @@ Every prompt file should include YAML frontmatter with the following fields:
 
 ### Guidelines
 
-- Use consistent quoting (single quotes recommended) and keep one field per line for readability and version control clarity
+- Use double quotes for string values and keep one field per line
 - If `tools` are specified and the current agent is `ask` or `edit`, the default agent becomes `agent`
 - Preserve any additional metadata (`language`, `tags`, `visibility`, etc.) required by your organization
 
 ## File Naming and Placement
 - Use kebab-case filenames ending with `.prompt.md` and store them under the workspace's prompt directory (`ai/prompts/` in this repository).
-- Provide a short filename that communicates the action (for example, `generate-readme.prompt.md` rather than `prompt1.prompt.md`).
+- Use a short, action-describing filename (for example, `generate-readme.prompt.md`, not `prompt1.prompt.md`).
 
 ## Body Structure
 - Start with an `#` level heading that matches the prompt intent so it surfaces well in Quick Pick search.
@@ -60,7 +60,7 @@ Every prompt file should include YAML frontmatter with the following fields:
 ## Output Definition
 - Specify the format, structure, and location of expected results (for example, “Create `docs/adr/adr-XXXX.md` using the template below”).
 - Include success criteria and failure triggers so Copilot knows when to halt or retry.
-- Provide validation steps—manual checks, automated commands, or acceptance criteria lists—that reviewers can execute after running the prompt.
+- Provide validation steps (manual checks, commands, diff checks, or acceptance criteria) that reviewers can run afterwards.
 
 ## Examples and Reusable Assets
 - Embed Good/Bad examples or scaffolds (Markdown templates, JSON stubs) that the prompt should produce or follow.
@@ -68,11 +68,9 @@ Every prompt file should include YAML frontmatter with the following fields:
 - Link to authoritative documentation instead of duplicating lengthy guidance.
 
 ## Quality Assurance Checklist
-- [ ] Frontmatter fields are complete, accurate, and least-privilege.
+- [ ] Frontmatter is complete, accurate, and least-privilege.
 - [ ] Inputs include placeholders, default behaviours, and fallbacks.
 - [ ] Workflow covers preparation, execution, and post-processing without gaps.
-- [ ] Output expectations include formatting and storage details.
-- [ ] Validation steps are actionable (commands, diff checks, review prompts).
 - [ ] Security, compliance, and privacy policies referenced by the prompt are current.
 - [ ] Prompt executes successfully in VS Code (`Chat: Run Prompt`) using representative scenarios.
 
