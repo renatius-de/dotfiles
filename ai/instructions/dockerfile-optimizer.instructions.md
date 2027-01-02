@@ -19,7 +19,6 @@ Recursively search for `Dockerfile` and all `Dockerfile.*` variants, including d
 - If no Dockerfile is found, inform the user and ask whether a new `Dockerfile` should be created. Do not create one without confirmation.
 - If exactly one Dockerfile is found, read it automatically.
 - If multiple Dockerfiles are found, list every candidate and explicitly ask which one should be analyzed. Do not choose silently.
-- Exclude generated, vendored, dependency, and hidden-directory copies unless the user requests them.
 - After selection, inspect relevant `.dockerignore`, Compose/build files, manifests, lockfiles, and application configuration.
 
 ### 2. Analyze and optimize
@@ -57,9 +56,6 @@ If Docker is unavailable or permission is not granted, report that runtime valid
 
 - Never choose silently among multiple Dockerfiles.
 - Never invent image versions, ports, health endpoints, users, package requirements, or startup commands.
-- Never expose passwords, tokens, private keys, or other secret values in files, logs, diffs, or reports.
-- Preserve compatibility unless the user approves a breaking change.
-- Use English for generated repository content and validation output.
 
 ## Expected output
 
@@ -71,4 +67,3 @@ Report the selected Dockerfile, alternatives requiring selection, findings, appl
 - Multi-stage builds, caching, pinned images, least privilege, cache cleanup, and operational metadata were evaluated.
 - Build and smoke-test permission was requested before Docker execution.
 - Build logs and runtime behavior were reviewed, or unavailable checks were reported accurately.
-- Remaining risks and assumptions were stated clearly.

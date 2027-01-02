@@ -19,7 +19,6 @@ Recursively search the project for Compose files, including standard, override, 
 - If no Compose file is found, inform the user and ask whether a new `docker-compose.yml` should be created. Do not invent services without confirmation.
 - If exactly one Compose file is found, read it automatically.
 - If multiple Compose files are found, list every candidate and explicitly ask which one should be analyzed. Do not choose silently.
-- Exclude generated, vendored, dependency, and hidden-directory copies unless the user requests them.
 - After selection, inspect relevant `.env` files, variables, build contexts, Dockerfiles, scripts, and nearby configuration.
 
 ### 2. Analyze and optimize
@@ -58,9 +57,6 @@ If Docker is unavailable or permission is not granted, report the limitation and
 
 - Never choose silently among multiple Compose files.
 - Never invent services, image versions, credentials, resource limits, ports, or persistence behavior.
-- Never expose passwords, tokens, private keys, or other secret values in files, logs, diffs, or reports.
-- Preserve compatibility unless the user approves a breaking change.
-- Use English for generated repository content and validation output.
 
 ## Expected output
 
@@ -73,4 +69,3 @@ Report the selected Compose file, alternatives requiring selection, findings, ap
 - Configuration validation completed successfully, or unavailable checks were reported accurately.
 - Runtime startup occurred only after explicit approval.
 - Service state, healthchecks, and logs were inspected after startup.
-- Remaining risks and assumptions were stated clearly.
