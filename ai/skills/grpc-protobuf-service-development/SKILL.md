@@ -85,10 +85,7 @@ Review the final diff for:
 
 ## Prohibited patterns
 
-- Do not edit generated sources instead of their `.proto` definitions.
-- Do not reuse deleted field tags or enum numbers.
 - Do not change RPC behavior or wire compatibility without describing the impact and obtaining required approval.
-- Do not bypass shared domain behavior with a second implementation of business rules in the transport layer.
 - Do not map every failure to success, `INTERNAL`, or a generic status when the existing exception model can distinguish it.
 - Do not weaken authorization or expose sensitive exception details to make a test pass.
 - Do not claim compatibility, runtime health, or benchmark results without running the relevant checks.
