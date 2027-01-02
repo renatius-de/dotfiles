@@ -9,7 +9,7 @@ Use when creating/reviewing OpenAPI 3 docs for Java REST APIs using Spring MVC/W
 
 ## Goals
 
-Document the implemented HTTP contract accurately for consumers/client generators; keep controllers, DTOs, errors, and security consistent and tooling-compatible. State validation, nullability, examples, authorization, and failures without duplication or invented behavior, using the smallest complete set of annotations and configuration for a reliable contract.
+Document the implemented HTTP contract accurately for consumers/client generators; keep controllers, DTOs, errors, and security consistent and tooling-compatible. State validation, nullability, examples, authorization, and failures without duplication or invented behavior, using the smallest complete set of annotations and configuration.
 
 Treat the generated OpenAPI document as the contract. An annotation is successful only when it produces the intended paths, operations, parameters, schemas, responses, and security metadata.
 
@@ -35,14 +35,14 @@ If the source code and requested documentation disagree, document the behavior t
 
 Keep documentation with the code that owns behavior:
 
-- Put `@Tag` on a controller or resource class when it groups related operations.
-- Put `@Operation` on each public endpoint when its summary, description, operation ID, tags, or security differs from defaults.
-- Put `@Parameter` on path, query, header, and cookie parameters when names, constraints, examples, or descriptions are not inferred correctly.
-- Put `@RequestBody` on the operation when media types, requiredness, examples, or descriptions need explicit control.
-- Put `@ApiResponse` on the operation for every meaningful success and failure response.
-- Put `@Schema`, `@ArraySchema`, and field-level schema annotations on DTOs when Java types, validation metadata, serialization, or examples are insufficient for an accurate schema.
-- Use reusable components or configuration for cross-cutting descriptions, common responses, security schemes, and shared parameters when the integration supports them.
-- Use `@Hidden` only for endpoints or models that must intentionally be absent from the public contract. Never use it to conceal undocumented behavior accidentally.
+- `@Tag` on a controller/resource class grouping related operations.
+- `@Operation` on each public endpoint whose summary, description, operation ID, tags, or security differs from defaults.
+- `@Parameter` on path, query, header, and cookie parameters when names, constraints, examples, or descriptions are not inferred correctly.
+- `@RequestBody` on the operation when media types, requiredness, examples, or descriptions need explicit control.
+- `@ApiResponse` on the operation for every meaningful success and failure response.
+- `@Schema`, `@ArraySchema`, and field-level annotations on DTOs when Java types, validation metadata, serialization, or examples are insufficient for an accurate schema.
+- Reusable components/configuration for cross-cutting descriptions, common responses, security schemes, and shared parameters when the integration supports them.
+- `@Hidden` only for endpoints or models intentionally absent from the public contract; never to conceal undocumented behavior accidentally.
 
 Prefer annotations that describe observable HTTP behavior over comments about implementation details.
 
@@ -54,10 +54,10 @@ For each exposed operation:
 - Provide a description when behavior, side effects, authorization, filtering, pagination, idempotency, or constraints need explanation.
 - Define a stable, unique `operationId` using the project's naming convention. Do not derive IDs from unstable method names if overloads or refactoring could cause collisions.
 - Ensure the documented HTTP method and path match the framework mapping exactly.
-- Document path variables, query parameters, headers, and cookies with their location, requiredness, type, format, allowed values, defaults, constraints, and realistic examples.
-- Document request and response media types explicitly when an endpoint supports more than the default or uses content negotiation.
-- Document whether an operation is idempotent, asynchronous, paginated, or subject to conditional requests when that is part of the HTTP contract.
-- Avoid exposing internal service, persistence, or implementation terminology in consumer-facing descriptions.
+- Document path variables, query parameters, headers, and cookies with location, requiredness, type, format, allowed values, defaults, constraints, and realistic examples.
+- Document media types explicitly when an endpoint supports more than the default or uses content negotiation.
+- Document idempotent, asynchronous, paginated, or conditional-request behavior when part of the HTTP contract.
+- Avoid internal service, persistence, or implementation terminology in consumer-facing descriptions.
 
 Do not use an annotation to promise filtering, sorting, retries, asynchronous processing, or status codes that the endpoint does not implement.
 
@@ -73,9 +73,8 @@ For DTO fields:
 - Align `@Schema` constraints with Jakarta Bean Validation annotations such as `@NotNull`, `@NotBlank`, `@Size`, `@Pattern`, `@Min`, `@Max`, `@Positive`, and `@Email`.
 - Use the correct OpenAPI `format`, such as `date`, `date-time`, `uuid`, `email`, or a supported numeric format.
 - Document enums with meaningful descriptions. Preserve the serialized enum values rather than Java constant names when Jackson or another serializer changes them.
-- Document arrays with item schemas, bounds, ordering, and uniqueness when relevant.
-- Document maps with value schemas and key restrictions when relevant.
-- Add realistic examples that satisfy the schema and do not contain credentials, tokens, personal data, or misleading placeholder values.
+- Document arrays (item schemas, bounds, ordering, uniqueness) and maps (value schemas, key restrictions) when relevant.
+- Add realistic examples that satisfy the schema and contain no credentials, tokens, personal data, or misleading placeholder values.
 
 Use Java and Jackson configuration as the source of truth for property names, inclusion rules, date/time representation, and polymorphic serialization. Annotation metadata must not contradict the serialized JSON.
 
@@ -98,13 +97,7 @@ Document at least the successful response and every client-visible failure that 
 - `429` when rate limiting is part of the contract
 - `500` or other server errors when the public API documents their response shape
 
-For each response, specify:
-
-- the status code and a clear description
-- the response media type
-- the response schema or an explicit empty body
-- representative examples where they improve consumer understanding
-- headers such as `Location`, `ETag`, `Retry-After`, or pagination links when returned
+For each response, specify the status code and description, media type, schema or explicit empty body, representative examples where they help consumers, and returned headers such as `Location`, `ETag`, `Retry-After`, or pagination links.
 
 Use one consistent error representation, preferably RFC 7807 `ProblemDetail` or the project's established equivalent. Document stable error fields, validation details, correlation identifiers, and error codes without exposing stack traces, SQL, internal class names, or secrets. Centralize reusable error responses when the toolchain supports component references.
 
@@ -152,18 +145,15 @@ When the repository has no Java application, do not invent compile or runtime ev
 ## Quality rules
 
 - Prefer explicit, consumer-oriented documentation over annotation density.
-- Keep descriptions concise but complete; explain constraints and behavior that a client must know.
+- Keep descriptions concise but complete; explain what a client must know.
 - Preserve backward compatibility unless a breaking API change is explicitly approved.
 - Treat changing a property name, requiredness, enum value, format, status code, security requirement, or response shape as a contract change.
 - Keep generated documentation deterministic across environments.
 - Use ASCII in source documentation unless the API contract requires another character set.
-- Keep all skill instructions and generated guidance in English.
 
 ## Decision rules
 
-Proceed directly when the endpoint behavior, tooling version, and desired contract are clear.
-
-Ask for clarification before documenting when any of these are unknown and materially affect the contract:
+Ask before documenting when any of these are unknown and materially affect the contract:
 
 - whether the API emits OpenAPI 3.0 or 3.1
 - which library owns annotation processing
