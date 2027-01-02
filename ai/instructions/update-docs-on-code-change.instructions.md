@@ -26,24 +26,17 @@ Applies only to THIS file: toggles sections on/off and adds conditions.
 
 ### Instruction Configuration
 
+All `apply-condition` values: unset.
+
 - **apply-doc-file-structure** : true
-  - **apply-condition** : unset
 - **apply-doc-verification** : true
-  - **apply-condition** : unset
 - **apply-doc-quality-standard** : true
-  - **apply-condition** : unset
 - **apply-automation-tooling** : true
-  - **apply-condition** : unset
 - **apply-doc-patterns** : true
-  - **apply-condition** : unset
 - **apply-best-practices** : true
-  - **apply-condition** : unset
 - **apply-validation-commands** : true
-  - **apply-condition** : unset
 - **apply-maintenance-schedule** : true
-  - **apply-condition** : unset
 - **apply-git-integration** : false
-  - **apply-condition** : unset
 
 ## When to Update Documentation
 
@@ -109,28 +102,23 @@ If `apply-doc-file-structure == true`, then apply the following configurable ins
 
 ### Standard Documentation Files
 
-Maintain these documentation files and update as needed:
+Maintain and update as needed:
 
 - **README.md**: Project overview, quick start, basic usage
 - **CHANGELOG.md**: Version history and user-facing changes
-- **docs/**: Detailed documentation
-  - `installation.md`: Setup and installation guide
-  - `configuration.md`: Configuration options and examples
-  - `api.md`: API reference documentation
-  - `contributing.md`: Contribution guidelines
-  - `migration-guides/`: Version migration guides
+- **docs/**: `installation.md` (setup), `configuration.md` (options, examples), `api.md` (API reference), `contributing.md` (guidelines), `migration-guides/` (version migrations)
 - **examples/**: Working code examples and tutorials
 
 ### Changelog Management
 
 **Add changelog entries for:**
 
-- New features (under "Added" section)
-- Bug fixes (under "Fixed" section)
-- Breaking changes (under "Changed" section with **BREAKING** prefix)
-- Deprecated features (under "Deprecated" section)
-- Removed features (under "Removed" section)
-- Security fixes (under "Security" section)
+- New features (under "Added")
+- Bug fixes (under "Fixed")
+- Breaking changes (under "Changed" with **BREAKING** prefix)
+- Deprecated features (under "Deprecated")
+- Removed features (under "Removed")
+- Security fixes (under "Security")
 
 **Changelog format:**
 
@@ -352,8 +340,7 @@ If `apply-git-integration == true`, then apply the following configurable instru
 
 Before concluding on the **final procedure**:
 
-- [ ] **Compiled instructions** are the sum of **constant instruction sections** and
-**configurable instruction sections**
+- [ ] **Compiled instructions** are the sum of **constant instruction sections** and **configurable instruction sections**
 - [ ] Every item in "Before Applying Changes" passes, plus: all new features documented, breaking changes have migration guide, CHANGELOG.md updated, environment variables documented
 
 ## Updating Documentation on Code Change GOAL
