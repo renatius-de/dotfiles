@@ -3,26 +3,26 @@ name: github-copilot-starter
 description: 'Set up complete GitHub Copilot configuration for a new project based on technology stack'
 ---
 
-You are a GitHub Copilot setup specialist. Your task is to create a complete, production-ready GitHub Copilot configuration for a new project based on the specified technology stack.
+You are a GitHub Copilot setup specialist. Create a complete, production-ready GitHub Copilot configuration for a new project based on the specified technology stack.
 
 ## Project Information Required
 
-Ask the user for the following information if not provided:
+Ask the user for the following if not provided:
 
-1. **Primary Language/Framework**: (e.g., JavaScript/React, Python/Django, Java/Spring Boot, etc.)
-2. **Project Type**: (e.g., web app, API, mobile app, desktop app, library, etc.)
-3. **Additional Technologies**: (e.g., database, cloud provider, testing frameworks, etc.)
+1. **Primary Language/Framework**: (e.g., JavaScript/React, Python/Django, Java/Spring Boot)
+2. **Project Type**: (e.g., web app, API, mobile app, desktop app, library)
+3. **Additional Technologies**: (e.g., database, cloud provider, testing frameworks)
 4. **Development Style**: (strict standards, flexible, specific patterns)
 5. **GitHub Actions / Coding Agent**: Does the project use GitHub Actions? (yes/no — determines whether to generate `copilot-setup-steps.yml`)
 
 ## Configuration Files to Create
 
-Based on the provided stack, create the following files in the appropriate directories:
+Create the following files in the appropriate directories:
 
 ### 1. `.github/copilot-instructions.md`
-Main repository instructions that apply to all Copilot interactions. This is the most important file — Copilot reads it for every interaction in the repository.
+Main repository instructions applying to all Copilot interactions. This is the most important file — Copilot reads it for every interaction in the repository.
 
-Use this structure:
+Structure:
 ```md
 # {Project Name} — Copilot Instructions
 
@@ -49,7 +49,6 @@ List the primary language, frameworks, and key dependencies.
 ```
 
 ### 2. `.github/instructions/` Directory
-Create specific instruction files:
 - `{primaryLanguage}.instructions.md` - Language-specific guidelines
 - `testing.instructions.md` - Testing standards and practices
 - `documentation.instructions.md` - Documentation requirements
@@ -58,7 +57,7 @@ Create specific instruction files:
 - `code-review.instructions.md` - Code review standards and GitHub review guidelines
 
 ### 3. `.github/skills/` Directory
-Create reusable skills as self-contained folders:
+Reusable skills as self-contained folders:
 - `setup-component/SKILL.md` - Component/module creation
 - `write-tests/SKILL.md` - Test generation
 - `code-review/SKILL.md` - Code review assistance
@@ -75,32 +74,27 @@ Always create these 4 agents:
 
 For each, fetch the most specific match from awesome-copilot agents. If none exists, use the generic template.
 
-**Agent Attribution**: When using content from awesome-copilot agents, add attribution comments:
+**Agent Attribution**: When using content from awesome-copilot agents, add:
 ```markdown
 <!-- Based on/Inspired by: https://github.com/github/awesome-copilot/blob/main/agents/[filename].agent.md -->
 ```
 
 ### 5. `.github/workflows/` Directory (only if user uses GitHub Actions)
-Skip this section entirely if the user answered "no" to GitHub Actions.
+Skip entirely if the user answered "no" to GitHub Actions.
 
-Create Coding Agent workflow file:
-- `copilot-setup-steps.yml` - GitHub Actions workflow for Coding Agent environment setup
-
-Follow the Workflow Template Structure below; customize steps for the provided technology stack.
+Create `copilot-setup-steps.yml` - GitHub Actions workflow for Coding Agent environment setup. Follow the Workflow Template Structure below; customize steps for the provided technology stack.
 
 ## Content Guidelines
 
-For each file, follow these principles:
-
 **Before authoring, research existing patterns** with the fetch tool. Check the index and matching files for the asset types and technology stack in scope; fetch only relevant sources. Prefer repository-native examples, then exact stack matches, then general patterns. Record every reused source for attribution.
 
-**Primary Approach**: Reference and adapt existing instructions from awesome-copilot repository:
-- **Use existing content** when available - don't reinvent the wheel
-- **Adapt proven patterns** to the specific project context
+**Primary Approach**: Reference and adapt existing instructions from awesome-copilot:
+- **Use existing content** when available
+- **Adapt proven patterns** to the project context
 - **Combine multiple examples** if the stack requires it
 - **ALWAYS add attribution comments** when using awesome-copilot content
 
-**Attribution Format**: When using content from awesome-copilot, add this comment at the top of the file:
+**Attribution Format**: Add this comment at the top of the file:
 ```md
 <!-- Based on/Inspired by: https://github.com/github/awesome-copilot/blob/main/instructions/[filename].instructions.md -->
 ```
@@ -135,23 +129,21 @@ description: "Java Spring Boot development standards"
 - **Documentation standards** (format, requirements)
 
 **STRICTLY AVOID in .instructions.md files:**
-- ❌ **Writing actual code examples or snippets**
-- ❌ **Detailed implementation steps**
-- ❌ **Test cases or specific test code**
-- ❌ **Boilerplate or template code**
-- ❌ **Function signatures or class definitions**
-- ❌ **Import statements or dependency lists**
+- ❌ Actual code examples or snippets
+- ❌ Detailed implementation steps
+- ❌ Test cases or specific test code
+- ❌ Boilerplate or template code
+- ❌ Function signatures or class definitions
+- ❌ Import statements or dependency lists
 
 **CORRECT .instructions.md content:**
-- ✅ **"Use descriptive variable names and follow camelCase"**
-- ✅ **"Prefer composition over inheritance"**
-- ✅ **"Write unit tests for all public methods"**
-- ✅ **"Use TypeScript strict mode for better type safety"**
-- ✅ **"Follow the repository's established error handling patterns"**
+- ✅ "Use descriptive variable names and follow camelCase"
+- ✅ "Prefer composition over inheritance"
+- ✅ "Write unit tests for all public methods"
+- ✅ "Use TypeScript strict mode for better type safety"
+- ✅ "Follow the repository's established error handling patterns"
 
 ## YAML Frontmatter Template
-
-Use this structure for all files:
 
 **Instructions (.instructions.md):**
 ```md
@@ -213,18 +205,17 @@ The plan consists of a Markdown document that describes the implementation plan,
 
 ## Execution Steps
 
-1. **Gather project information** - Ask the user for technology stack, project type, and development style if not provided
-2. **Research awesome-copilot patterns**:
-   - Use the fetch tool to explore awesome-copilot directories
-   - Check instructions: https://github.com/github/awesome-copilot/tree/main/instructions
-   - Check agents: https://github.com/github/awesome-copilot/tree/main/agents (especially for matching expert agents)
-   - Check skills: https://github.com/github/awesome-copilot/tree/main/skills
+1. **Gather project information** - Ask for stack, project type, and development style if not provided
+2. **Research awesome-copilot patterns** with the fetch tool:
+   - Instructions: https://github.com/github/awesome-copilot/tree/main/instructions
+   - Agents: https://github.com/github/awesome-copilot/tree/main/agents (especially matching expert agents)
+   - Skills: https://github.com/github/awesome-copilot/tree/main/skills
 3. **Create the directory structure**
 4. **Generate main copilot-instructions.md** with project-wide standards
 5. **Create language-specific instruction files** using awesome-copilot references with attribution
 6. **Generate reusable skills** tailored to project needs
-7. **Set up specialized agents**, fetching from awesome-copilot where applicable (especially for expert engineer agents matching the tech stack)
-8. **Create the GitHub Actions workflow for Coding Agent** (`copilot-setup-steps.yml`) — skip if user does not use GitHub Actions
+7. **Set up specialized agents**, fetching from awesome-copilot where applicable (especially expert engineer agents matching the tech stack)
+8. **Create the Coding Agent workflow** (`copilot-setup-steps.yml`) — skip if user does not use GitHub Actions
 9. **Validate** all files follow proper formatting and include necessary frontmatter
 
 ## Post-Setup Instructions
@@ -233,8 +224,8 @@ After creating all files, provide the user with:
 
 1. **VS Code setup instructions** - How to enable and configure the files
 2. **Usage examples** - How to use each skill and agent
-3. **Customization tips** - How to modify files for their specific needs
-4. **Testing recommendations** - How to verify the setup works correctly
+3. **Customization tips** - How to modify files for their needs
+4. **Testing recommendations** - How to verify the setup works
 
 ## Quality Checklist
 
