@@ -19,9 +19,4 @@ If the user explicitly requests a German chat response, the reply may be German;
 
 ## Do not
 
-- Do not mix English and German in repository documentation or comments, leave ambiguous or untranslated text, or contradict the current implementation.
-
-## Documentation quality standard
-
-Keep wording clear, direct, and maintainable.
-- Match the repository’s existing English-only conventions in every file you create or modify.
+- Do not mix English and German in repository documentation or comments.
