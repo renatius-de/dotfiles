@@ -163,12 +163,7 @@ Before completing the task, confirm that:
 
 ## Anti-patterns
 
-- Do not refactor an entity without reading its schema or explicitly reporting that the schema is unavailable.
-- Do not use `@Data` as a shortcut for entity design.
-- Do not include bidirectional or lazy associations in generated `toString`, `equals`, or `hashCode`.
-- Do not remove the JPA no-argument constructor.
 - Do not convert entities to records or immutable DTOs as part of this skill.
-- Do not alter migration history or silently change the database contract.
 - Do not treat a successful source edit as proof that Hibernate can start.
 
 ## Success criteria
