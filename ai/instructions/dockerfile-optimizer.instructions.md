@@ -16,8 +16,6 @@ Analyze, optimize, complete, and validate Dockerfiles while preserving build/run
 
 Recursively search for `Dockerfile` and all `Dockerfile.*` variants, including dev/prod files.
 
-- If no Dockerfile is found, inform the user and ask whether a new `Dockerfile` should be created. Do not create one without confirmation.
-- If exactly one Dockerfile is found, read it automatically.
 - If multiple Dockerfiles are found, list every candidate and explicitly ask which one should be analyzed. Do not choose silently.
 - After selection, inspect relevant `.dockerignore`, Compose/build files, manifests, lockfiles, and application configuration.
 
