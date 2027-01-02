@@ -55,17 +55,8 @@ If Docker is unavailable or permission is not granted, report the limitation and
 
 ## Clarification and safety rules
 
-- Never choose silently among multiple Compose files.
 - Never invent services, image versions, credentials, resource limits, ports, or persistence behavior.
 
 ## Expected output
 
 Report the selected Compose file, alternatives requiring selection, findings, applied changes, security concerns, unresolved assumptions, the `docker compose config` result, and service state, health, and log observations when runtime execution was approved.
-
-## Completion checklist
-
-- The correct Compose file was selected explicitly.
-- YAML and Compose structure, obsolete syntax, images, secrets, limits, persistence, networks, and logging were reviewed.
-- Configuration validation completed successfully, or unavailable checks were reported accurately.
-- Runtime startup occurred only after explicit approval.
-- Service state, healthchecks, and logs were inspected after startup.
