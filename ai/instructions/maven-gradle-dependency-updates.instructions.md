@@ -8,9 +8,6 @@ applyTo: "**/pom.xml,**/build.gradle,**/build.gradle.kts,**/gradle/libs.versions
 
 For dependency maintenance in Maven POMs, Gradle build files, and version catalogs. Use the `direct-dependency-update` skill for requested updates.
 
-## Project coding style and imports
-
-
 ## Scope and direct-dependency boundary
 
 - Inspect/update only dependencies explicitly declared in affected Maven/Gradle configuration.
@@ -98,12 +95,9 @@ For unresolved vulnerabilities:
 
 ## Prohibited patterns
 
-- Do not add or directly edit transitive dependencies without explicit promotion to direct status.
 - Do not treat a passing build as evidence that known CVEs are resolved.
-- Do not skip either the pre-update or post-update vulnerability scan.
 - Do not update every dependency returned by a report without classifying directness and compatibility.
 - Do not bypass wrappers, dependency locking, verification, signatures, TLS validation, or repository security controls.
-- Do not expose tokens, passwords, private URLs, scanner secrets, or sensitive dependency data.
 
 ## Verification and report
 
