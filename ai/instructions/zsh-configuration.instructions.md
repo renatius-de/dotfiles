@@ -39,7 +39,3 @@ Apply to repository-managed `zsh/` interactive configuration. Preserve the `zshr
 
 - When changing load order or startup behavior, verify the affected flow in a clean, non-interactive or isolated Zsh process as appropriate. Do not source personal local overrides as a substitute for repository-level validation.
 - If Zsh is unavailable, state that syntax validation could not be run.
-
-## Success criteria
-
-- The change preserves intended login and interactive startup behavior, does not require unverified tools, and passes the relevant Zsh syntax checks.
