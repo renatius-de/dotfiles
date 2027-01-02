@@ -15,21 +15,19 @@ description: >-
 
 ## Overview
 
-Dependabot is GitHub's built-in dependency management tool with three core capabilities:
+Dependabot has three core capabilities:
 
-1. **Dependabot Alerts** — Notify when dependencies have known vulnerabilities (CVEs)
-2. **Dependabot Security Updates** — Auto-create PRs to fix vulnerable dependencies
-3. **Dependabot Version Updates** — Auto-create PRs to keep dependencies current
+1. **Alerts** — notify of dependencies with known vulnerabilities (CVEs)
+2. **Security Updates** — auto-create PRs fixing vulnerable dependencies
+3. **Version Updates** — auto-create PRs keeping dependencies current
 
-All configuration lives in a **single file**: `.github/dependabot.yml` on the default branch. GitHub does **not** support multiple `dependabot.yml` files per repository.
+All configuration lives in a **single file**: `.github/dependabot.yml` on the default branch. Multiple `dependabot.yml` files per repository are **not** supported.
 
 ## Configuration Workflow
 
-Follow this process when creating or optimizing a `dependabot.yml`:
-
 ### Step 1: Detect All Ecosystems
 
-Scan the repository for dependency manifests. Look for:
+Scan the repository for dependency manifests:
 
 | Ecosystem | YAML Value | Manifest Files |
 |---|---|---|
@@ -58,13 +56,12 @@ Scan the repository for dependency manifests. Look for:
 | Git Submodules | `gitsubmodule` | `.gitmodules` |
 | Pre-commit | `pre-commit` | `.pre-commit-config.yaml` |
 
-Notes:
-- pnpm and yarn both use the `npm` ecosystem value.
-- Prefer `uv` ecosystem value when `uv.lock` is present; otherwise use `pip`.
+- pnpm and yarn both use the `npm` value.
+- Prefer `uv` when `uv.lock` is present; otherwise `pip`.
 
 ### Step 2: Map Directory Locations
 
-For each ecosystem, identify where manifests live. Use `directories` (plural) with glob patterns for monorepos:
+Identify where manifests live. For monorepos use `directories` (plural) with globs; `directory` (singular) does NOT support globs:
 
 ```yaml
 directories:
@@ -75,11 +72,9 @@ directories:
   - "**/*"        # recursive (all subdirs)
 ```
 
-Important: `directory` (singular) does NOT support globs. Use `directories` (plural) for wildcards.
-
 ### Step 3: Configure Each Ecosystem Entry
 
-Every entry needs at minimum:
+Minimum per entry:
 
 ```yaml
 - package-ecosystem: "npm"
@@ -90,21 +85,19 @@ Every entry needs at minimum:
 
 ### Step 4: Optimize with Grouping, Labels, and Scheduling
 
-See sections below for each optimization technique.
+See sections below.
 
 ## Monorepo Strategies
 
 ### Cross-Directory Grouping
 
-Use `group-by: dependency-name` to create a single PR when the same dependency updates across multiple directories:
+`group-by: dependency-name` creates one PR per dependency across all specified directories, reducing CI cost and review burden:
 
 ```yaml
 groups:
   monorepo-deps:
     group-by: dependency-name
 ```
-
-This creates one PR per dependency across all specified directories, reducing CI costs and review burden.
 
 Limitations:
 - All directories must use the same package ecosystem
@@ -113,11 +106,11 @@ Limitations:
 
 ### Standalone Packages Outside Workspaces
 
-If a directory has its own lockfile and is NOT part of the workspace (e.g., scripts in `.github/`), create a separate ecosystem entry for it.
+If a directory has its own lockfile and is NOT part of the workspace (e.g., scripts in `.github/`), create a separate ecosystem entry.
 
 ## Dependency Grouping
 
-Reduce PR noise by grouping related dependencies into single PRs.
+Group related dependencies into single PRs to reduce noise.
 
 ### By Dependency Type
 
@@ -154,12 +147,12 @@ groups:
 
 Key behaviors:
 - Dependencies matching multiple groups go to the **first** match
-- `applies-to` defaults to `version-updates` when absent
+- `applies-to` defaults to `version-updates`
 - Ungrouped dependencies get individual PRs
 
 ## Multi-Ecosystem Groups
 
-Combine updates across different package ecosystems into a single PR:
+Combine updates across ecosystems into a single PR:
 
 ```yaml
 version: 2
@@ -182,7 +175,7 @@ updates:
     multi-ecosystem-group: "infrastructure"
 ```
 
-The `patterns` key is required when using `multi-ecosystem-group`.
+`patterns` is required when using `multi-ecosystem-group`.
 
 ## PR Customization
 
@@ -194,7 +187,7 @@ labels:
   - "npm"
 ```
 
-Set `labels: []` to disable all labels including defaults. SemVer labels (`major`, `minor`, `patch`) are always applied if present in the repo.
+`labels: []` disables all labels including defaults. SemVer labels (`major`, `minor`, `patch`) are always applied if present in the repo.
 
 ### Commit Messages
 
@@ -225,7 +218,7 @@ pull-request-branch-name:
 target-branch: "develop"  # PRs target this instead of default branch
 ```
 
-Note: When `target-branch` is set, security updates still target the default branch; all ecosystem config only applies to version updates.
+With `target-branch` set, security updates still target the default branch; all ecosystem config only applies to version updates.
 
 ## Schedule Optimization
 
@@ -303,7 +296,7 @@ For grouped PRs, additional commands:
 - `@dependabot unignore *` — clear all ignores for all dependencies in group
 - `@dependabot show DEPENDENCY_NAME ignore conditions` — display current ignores
 
-For the complete command reference, see `references/pr-commands.md`.
+Complete command reference: `references/pr-commands.md`.
 
 ## Ignore and Allow Rules
 
@@ -326,7 +319,7 @@ allow:
   - dependency-name: "express"
 ```
 
-Rule: If a dependency matches both `allow` and `ignore`, it is **ignored**.
+If a dependency matches both `allow` and `ignore`, it is **ignored**.
 
 ### Exclude Paths
 
@@ -387,9 +380,9 @@ Use `groups` to batch updates, `directories` with globs for coverage, and `group
 
 ## Pre-Commit Dependency Scanning via AI Coding Agents
 
-For scanning code changes for vulnerable dependencies inside an AI coding agent before committing, the GitHub MCP Server's `dependabot` toolset can check your dependency additions against the GitHub Advisory Database and return structured results with affected packages, severity, and recommended fixed versions. For more thorough post-commit checks, it can also run the Dependabot CLI locally to diff dependency graphs before and after your changes.
+To scan code changes for vulnerable dependencies inside an AI coding agent before committing, the GitHub MCP Server's `dependabot` toolset checks dependency additions against the GitHub Advisory Database and returns structured results with affected packages, severity, and recommended fixed versions. For more thorough post-commit checks, it can also run the Dependabot CLI locally to diff dependency graphs before and after your changes.
 
-Install the **Advanced Security plugin** which provides dedicated dependency scanning tools and the `/dependency-scanning` skill.
+Install the **Advanced Security plugin**, which provides dedicated dependency scanning tools and the `/dependency-scanning` skill.
 
 **GitHub Copilot CLI (shell):**
 ```bash
