@@ -276,27 +276,7 @@ GitHub presets auto-dismiss low-impact alerts for development dependencies. Cust
 
 ## PR Comment Commands
 
-Interact with Dependabot PRs using `@dependabot` comments.
-
-> **Note:** As of January 2026, merge/close/reopen commands have been deprecated.
-> Use GitHub's native UI, CLI (`gh pr merge`), or auto-merge instead.
-
-| Command | Effect |
-|---|---|
-| `@dependabot rebase` | Rebase the PR |
-| `@dependabot recreate` | Recreate the PR from scratch |
-| `@dependabot ignore this dependency` | Close and never update this dependency |
-| `@dependabot ignore this major version` | Ignore this major version |
-| `@dependabot ignore this minor version` | Ignore this minor version |
-| `@dependabot ignore this patch version` | Ignore this patch version |
-
-For grouped PRs, additional commands:
-- `@dependabot ignore DEPENDENCY_NAME` — ignore specific dependency in group
-- `@dependabot unignore DEPENDENCY_NAME` — clear ignores, reopen with updates
-- `@dependabot unignore *` — clear all ignores for all dependencies in group
-- `@dependabot show DEPENDENCY_NAME ignore conditions` — display current ignores
-
-Complete command reference: `references/pr-commands.md`.
+Use `@dependabot` comments to rebase, recreate, ignore or unignore. Merge, close and reopen commands are deprecated (January 2026); use the GitHub UI, `gh pr merge`, or auto-merge. Full list: `references/pr-commands.md`.
 
 ## Ignore and Allow Rules
 
