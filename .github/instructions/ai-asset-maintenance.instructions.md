@@ -1,0 +1,1 @@
+../../ai/instructions/ai-asset-maintenance.instructions.md
