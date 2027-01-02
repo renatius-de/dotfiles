@@ -5,7 +5,7 @@ description: "Refactor and modernize OpenAPI 3.1 specifications by removing redu
 
 # Simplify OpenAPI 3.1 Specifications and Compare Changes
 
-Reduce OpenAPI complexity and improve readability (reusable components, less inline duplication, concise polymorphism/error schemas) while preserving the contract and applying OpenAPI 3.1 practices. Use the smallest correct approach; output the updated spec.
+Reduce OpenAPI complexity and improve readability (reusable components, less inline duplication, concise polymorphism/error schemas) while preserving the contract and applying OpenAPI 3.1 practices. Output the updated spec.
 
 ## Required working method
 
@@ -19,7 +19,7 @@ Inspect the document for:
 - non-standard or inconsistent endpoint naming, response patterns, or status codes
 - complex `allOf`/`oneOf`/`anyOf` chains that can be flattened into clearer compositions
 
-Preserve behavior and compatibility; change semantics only with explicit approval of the breaking/contract change.
+Preserve behavior and compatibility; change semantics only with explicit approval of the breaking change.
 
 ### 2. Ask clarifying questions before making assumptions
 
@@ -34,25 +34,25 @@ Before editing, ask if any of these are unclear:
 - required naming convention for schemas and fields
 - whether a field is nullable, optional, or required in the source system
 
-Use short, specific questions focused only on missing facts. If the project context is unclear or the domain contract is ambiguous, stop and ask instead of guessing.
+If the project context is unclear or the domain contract is ambiguous, stop and ask instead of guessing.
 
 ### 3. Apply modern OpenAPI 3.1 patterns
 
 Refactor the specification using these rules:
 
 - Move repeated or non-trivial payloads into `components/schemas`, repeated parameters into `components/parameters`, and recurring error shapes into `components/responses`; reference them consistently.
-- Keep path and operation declarations concise; prefer composition over deep, repeated inline declarations.
-- Use `oneOf` or `anyOf` only when they accurately model polymorphism or union semantics; keep them small, readable, and not deeply nested. Use `oneOf` for strict polymorphic payloads with few meaningful variants, `allOf` only when composition is genuinely needed and readable.
+- Keep path and operation declarations concise; prefer composition over repeated inline declarations.
+- Use `oneOf` or `anyOf` only when they accurately model polymorphism or union semantics; keep them small and not deeply nested. Use `oneOf` for strict polymorphic payloads with few meaningful variants, `allOf` only when composition is genuinely needed and readable.
 - Share repeated enum/value definitions as schema components; centralize duplicated descriptions at component level.
-- Use clear schema names such as `CreateUserRequest`, `UserResponse`, `ErrorResponse`, `PaginationMeta`, or `ApiError`.
+- Use clear schema names such as `CreateUserRequest`, `UserResponse`, `ErrorResponse`, `PaginationMeta`.
 - Preserve compatibility with OpenAPI 3.1 features such as `nullable`, `type: object`, and JSON Schema-compatible constraints.
 - Keep examples realistic and aligned with the schema.
-- Prefer consistent casing conventions across the entire document, for example camelCase for property names and kebab-case for path segments.
+- Use consistent casing across the document, e.g. camelCase properties, kebab-case path segments.
 - Avoid custom vendor extensions unless required by the existing contract.
 
 ### 3.1 Apply Spring Boot 4 extension conventions carefully
 
-Spring Boot 4 and OpenAPI 3.1 do not define a universal set of `x-` extensions. Treat every vendor extension as metadata for a named consumer such as springdoc-openapi, a code generator, or an internal platform. Before adding or retaining an extension:
+Spring Boot 4 and OpenAPI 3.1 define no universal `x-` extensions. Treat every vendor extension as metadata for a named consumer (springdoc-openapi, a code generator, an internal platform). Before adding or retaining one:
 
 - identify the tool and version that consumes it
 - preserve the consumer's expected value type and location
@@ -72,7 +72,7 @@ Use the following extensions only when the consuming Spring Boot 4 integration e
 | `x-enum-description` | Enum schema as a map keyed by the exact enum value, or the exact consumer-defined description format. | Generated clients or documentation need descriptions for individual enum values. Every key must exist in the schema's `enum` array. |
 | `x-enum-varnames` | Enum schema as an array of strings, one entry per enum value in the same order as `enum`. | Generated clients or documentation need expressive member names for each enum value. The array length and order must exactly match the `enum` array. |
 
-`x-enum-varnames` is an ordered array (not a map) matching `enum` by index. Example:
+Example (`x-enum-varnames` is an ordered array, not a map, matching `enum` by index):
 
 ```yaml
 components:
@@ -93,7 +93,7 @@ components:
         DELETED: "The record has been deleted."
 ```
 
-For pagination, versioning, and content negotiation, also model the real HTTP contract with standard OpenAPI fields: declare query or header parameters, media types under `content`, response links or pagination schemas where applicable, and explicit status codes. Vendor metadata must never be the only representation of behavior visible to clients.
+For pagination, versioning, and content negotiation, also model the real HTTP contract with standard fields: query/header parameters, media types under `content`, response links or pagination schemas where applicable, and explicit status codes. Vendor metadata must never be the only representation of client-visible behavior.
 
 For Spring security, auditing, errors, and validation, prefer standard OpenAPI and JSON Schema constructs before adding more vendor extensions:
 
@@ -106,7 +106,7 @@ Only add a project-specific extension such as `x-audit-event`, `x-error-code`, `
 
 ### 4. Simplify structure without hiding meaning
 
-Replace deeply nested inline models with flatter, clearly named ones. Examples: `#/components/schemas/User`, `#/components/parameters/PageParam`, `#/components/responses/NotFound` instead of repeated inline blocks. Do not flatten essential domain distinctions into a generic schema unless the actual API contract truly supports that simplification.
+Replace deeply nested inline models with flatter, clearly named ones (e.g. `#/components/schemas/User`, `#/components/parameters/PageParam`, `#/components/responses/NotFound`). Do not flatten essential domain distinctions into a generic schema unless the actual API contract truly supports that simplification.
 
 ### 5. Maintain correctness and contract integrity
 
@@ -124,7 +124,7 @@ Before finalizing the refactor:
 
 ## Decision rules
 
-When the contract and refactor are clear, simplify directly and minimally. When ambiguous, ask; do not guess missing business rules, auth behavior, or client-breaking changes.
+When ambiguous, ask; do not guess missing business rules, auth behavior, or client-breaking changes.
 
 ## Expected output
 
@@ -179,4 +179,4 @@ Run the following checks in this order. Replace `<repository-relative-spec-path>
      tufin/oasdiff breaking /specs/base.yaml /specs/candidate.yaml
    ```
 
-Use actual absolute file paths for the Docker bind mounts. If validation fails, diagnose and correct only issues supported by the specification and project contract, then rerun all checks. Do not treat a successful validation as proof of backward compatibility. Report changelog and breaking-check failures or findings, including affected operations or schemas when available; do not hide or silently reinterpret them. Treat breaking changes as requiring explicit review and approval before adoption.
+If validation fails, diagnose and correct only issues supported by the specification and project contract, then rerun all checks. Do not treat a successful validation as proof of backward compatibility. Report changelog and breaking-check failures or findings, including affected operations or schemas when available; do not hide or silently reinterpret them. Treat breaking changes as requiring explicit review and approval before adoption.
