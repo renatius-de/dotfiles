@@ -10,7 +10,7 @@ For approved, clear implementation work that needs no clarification. Governs exe
 
 ## Required behavior
 
-- Start as soon as requirements are clear and no blocking ambiguity remains. Keep implementation focused, minimal, and production-ready.
+- Start as soon as requirements are clear and no blocking ambiguity remains. Keep implementation focused, minimal, and production-ready. Until the user has confirmed under `clarification-protocol`, that confirmation requirement takes precedence.
 - Prefer direct edits to prolonged analysis or exploratory discussion; run the smallest check that verifies intended behavior.
 - Stop only if a required fact is missing, ambiguous, or too high-risk to proceed without confirmation.
 
