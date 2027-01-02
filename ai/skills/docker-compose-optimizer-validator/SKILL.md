@@ -79,7 +79,6 @@ If startup fails, diagnose the relevant configuration or runtime issue, make onl
 - Do not automatically pull unpinned images or start containers without user approval.
 - Treat destructive operations such as volume removal, container recreation with data impact, or pruning as requiring separate explicit approval.
 - Preserve compatibility unless the user approves a breaking change and clearly describe the impact.
-- Use English for generated comments, explanations embedded in files, and validation output.
 
 ## Expected output
 
@@ -93,11 +92,9 @@ Report:
 
 ## Completion checklist
 
-- The correct Compose file was selected explicitly.
 - YAML and Compose structure were validated.
 - Obsolete syntax and justified best-practice gaps were addressed.
 - Image tags, secrets, resource limits, persistence, networking, and logs were reviewed.
 - `docker compose config` succeeded, or the unavailable prerequisite was reported.
 - Container startup was performed only after explicit approval.
-- Service state, healthchecks, and logs were inspected after startup.
 - The final report names remaining risks and assumptions.
