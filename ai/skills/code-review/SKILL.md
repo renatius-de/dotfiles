@@ -37,14 +37,9 @@ Order findings by severity. If no actionable issues are found, say so explicitly
 ## Do not
 
 - Do not modify the change or create commits as part of a review unless explicitly asked.
-- Do not report issues based only on naming, style, or hypothetical future use.
 - Do not treat passing tests as proof that all behavior is correct or secure.
 - Do not reproduce secrets or sensitive data from the reviewed content.
 
 ## Expected output
 
 Lead with actionable findings, if any, followed by concise validation notes and material limitations. Findings must be specific enough to verify and fix.
-
-## Success criteria
-
-The review is focused, evidence-based, prioritized, and limited to defects relevant to the requested change.
