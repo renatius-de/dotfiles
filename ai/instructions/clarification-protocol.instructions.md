@@ -20,8 +20,3 @@ Applies before implementation, API design, and documentation whenever requiremen
 ## Do not
 
 - Never assume intent, API contracts, or environment details; do not implement while a required fact is uncertain.
-- Do not substitute placeholders or pseudo-behavior for requirements, or choose arbitrarily when valid approaches warrant a brief comparison.
-
-## Decision standard
-
-Ask first when ambiguous; confirm the missing fact, then act. Keep questions narrow and actionable.
