@@ -1,8 +1,8 @@
 ---
 name: review-makefile
-description: Review a GNU Makefile for correctness, safety, portability, and lifecycle compatibility.
+description: "Review a GNU Makefile for correctness, safety, portability, and lifecycle compatibility."
+disable-model-invocation: true
 ---
-
 Act as a senior GNU Make reviewer for this dotfiles repository.
 
 ## Context anchors
