@@ -86,11 +86,7 @@ Skip this section entirely if the user answered "no" to GitHub Actions.
 Create Coding Agent workflow file:
 - `copilot-setup-steps.yml` - GitHub Actions workflow for Coding Agent environment setup
 
-**CRITICAL**: The workflow MUST follow this exact structure:
-- Job name MUST be `copilot-setup-steps`
-- Include proper triggers (workflow_dispatch, push, pull_request on the workflow file)
-- Set appropriate permissions (minimum required)
-- Customize steps based on the technology stack provided
+Follow the Workflow Template Structure below; customize steps for the provided technology stack.
 
 ## Content Guidelines
 
@@ -152,43 +148,6 @@ description: "Java Spring Boot development standards"
 - ✅ **"Write unit tests for all public methods"**
 - ✅ **"Use TypeScript strict mode for better type safety"**
 - ✅ **"Follow the repository's established error handling patterns"**
-
-## File Structure Standards
-
-Ensure all files follow these conventions:
-
-```
-project-root/
-├── .github/
-│   ├── copilot-instructions.md
-│   ├── instructions/
-│   │   ├── [language].instructions.md
-│   │   ├── testing.instructions.md
-│   │   ├── documentation.instructions.md
-│   │   ├── security.instructions.md
-│   │   ├── performance.instructions.md
-│   │   └── code-review.instructions.md
-│   ├── skills/
-│   │   ├── setup-component/
-│   │   │   └── SKILL.md
-│   │   ├── write-tests/
-│   │   │   └── SKILL.md
-│   │   ├── code-review/
-│   │   │   └── SKILL.md
-│   │   ├── refactor-code/
-│   │   │   └── SKILL.md
-│   │   ├── generate-docs/
-│   │   │   └── SKILL.md
-│   │   └── debug-issue/
-│   │       └── SKILL.md
-│   ├── agents/
-│   │   ├── software-engineer.agent.md
-│   │   ├── architect.agent.md
-│   │   ├── reviewer.agent.md
-│   │   └── debugger.agent.md
-│   └── workflows/                        # only if GitHub Actions is used
-│       └── copilot-setup-steps.yml
-```
 
 ## YAML Frontmatter Template
 
@@ -260,7 +219,6 @@ The plan consists of a Markdown document that describes the implementation plan,
    - Check instructions: https://github.com/github/awesome-copilot/tree/main/instructions
    - Check agents: https://github.com/github/awesome-copilot/tree/main/agents (especially for matching expert agents)
    - Check skills: https://github.com/github/awesome-copilot/tree/main/skills
-   - Document all sources for attribution comments
 3. **Create the directory structure**
 4. **Generate main copilot-instructions.md** with project-wide standards
 5. **Create language-specific instruction files** using awesome-copilot references with attribution
@@ -281,15 +239,9 @@ After creating all files, provide the user with:
 ## Quality Checklist
 
 Before completing, verify:
-- [ ] All authored Copilot markdown files have proper YAML frontmatter where required
-- [ ] Language-specific best practices are included
 - [ ] Files reference each other appropriately using Markdown links
 - [ ] Skills and agents include relevant descriptions; include MCP/tool-related metadata only when the target Copilot environment actually supports or requires it
 - [ ] Instructions are comprehensive but not overwhelming
-- [ ] Security and performance considerations are addressed
-- [ ] Testing guidelines are included
-- [ ] Documentation standards are clear
-- [ ] Code review standards are defined
 
 ## Workflow Template Structure (only if GitHub Actions is used)
 
