@@ -25,7 +25,6 @@ Apply when adding, changing, or reviewing automated tests and their validation w
 
 - Do not add a test framework or dependency without a clear requirement and compatibility check.
 - Do not use arbitrary sleeps, broad exception handling, hidden global state, or test-order dependencies to mask nondeterminism.
-- Do not claim tests passed when they were not run successfully.
 - Do not add tests that merely restate implementation details or assert language/framework behavior.
 
 ## Quality standard
