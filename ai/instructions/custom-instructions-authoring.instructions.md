@@ -32,6 +32,7 @@ applyTo: 'tests/**/*.py'
 - Include only sections relevant to the instruction's scope. Common sections include general guidance, coding standards, architecture, common patterns, security, performance, testing, and validation.
 - Cover recurring concerns such as naming, organization, error handling, dependencies, documentation, or supported versions only when they matter to the target files.
 - Keep instructions focused on actionable guidance; do not duplicate rules already enforced by formatters, linters, or other project instructions.
+- Before creating or updating an instruction file, confirm whether to create or update, the exact target path when updating, the `applyTo` scope, and any conflict or overlap with existing instructions.
 
 ## Writing guidance
 
