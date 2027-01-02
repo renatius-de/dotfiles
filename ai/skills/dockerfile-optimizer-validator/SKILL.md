@@ -1,6 +1,6 @@
 ---
 name: dockerfile-optimizer-validator
-description: "Analyze, optimize, complete, and validate Dockerfiles with explicit build and runtime safety checks."
+description: "Create, analyze, optimize, complete, and validate Dockerfiles, including multi-stage builds, with explicit build and runtime safety checks."
 ---
 
 # Dockerfile Optimizer & Validator
@@ -38,13 +38,13 @@ Preserve build/runtime intent. Ask when ports, health endpoints, startup command
 
 Check and improve the selected Dockerfile as appropriate:
 
-- **Multi-stage builds:** separate dependency installation and compilation from the runtime stage when the application supports it, and copy only the artifacts required at runtime.
-- **Layer caching and performance:** order stable dependency and manifest copies before frequently changing source files; combine related package-manager operations; remove package-manager caches in the same `RUN` instruction.
+- **Multi-stage builds:** separate dependency installation and compilation from the runtime stage when the application supports it, and copy only the artifacts required at runtime. Use named stages (`FROM ... AS builder`) ordered dependencies → build → test → runtime; use official minimal base images (distroless or Alpine when compatible) and keep build tools out of the final image.
+- **Layer caching and performance:** order stable dependency and manifest copies before frequently changing source files; combine related package-manager operations; remove package-manager caches in the same `RUN` instruction; use `COPY --chown` to set ownership in one step.
 - **Base images and supply-chain security:** replace floating `latest` tags with a compatible version or digest when the required version can be established. If compatibility cannot be established, flag the tag and ask for the desired version instead of guessing.
 - **Least privilege:** create or use a dedicated non-root user and set `USER` for the runtime stage unless the application or base image explicitly requires root.
-- **Build context:** verify that `.dockerignore` excludes unnecessary files, credentials, dependency caches, and build output without excluding required inputs. Do not expose secret values in the Dockerfile or build arguments.
+- **Build context:** verify that `.dockerignore` excludes unnecessary files, credentials, dependency caches, and build output without excluding required inputs. Do not expose secret values in the Dockerfile or build arguments; keep build secrets out of the final image, use restrictive file permissions, and scan the final image for vulnerabilities when tooling is available.
 - **Operational metadata:** add `WORKDIR`, `EXPOSE`, and `HEALTHCHECK` when they are absent and their values can be derived safely from the application contract. Ask before guessing ports, health paths, or commands.
-- **Runtime behavior:** preserve or improve `ENTRYPOINT` and `CMD`, prefer exec-form instructions, and ensure signal handling and graceful shutdown are not undermined.
+- **Runtime behavior:** preserve or improve `ENTRYPOINT` and `CMD`, prefer exec-form instructions, and ensure signal handling and graceful shutdown are not undermined. Use build arguments for environment-specific configuration and set runtime variables such as `NODE_ENV=production` when applicable.
 
 Keep changes minimal; explain compatibility-sensitive changes before applying them and avoid unrelated refactors.
 
