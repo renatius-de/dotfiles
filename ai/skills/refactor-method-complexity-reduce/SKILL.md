@@ -55,16 +55,6 @@ Refactor the method `${input:methodName}`, to reduce its cognitive complexity to
 - Test incrementally to ensure no regressions
 - Use meaningful names that describe the extracted responsibility
 - Keep extracted methods close to where they're used
-- Consider making repeated code patterns into generic methods
-
-## Result
-
-The refactored method should:
-- Have cognitive complexity reduced to the target threshold of `${input:complexityThreshold}` or below
-- Be more readable and maintainable
-- Have clear separation of concerns
-- Be easier to test and debug
-- Retain all original functionality
 
 ## Testing and Validation
 
