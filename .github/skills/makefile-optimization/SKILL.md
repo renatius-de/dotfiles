@@ -134,11 +134,3 @@ After completing the work, report:
 3. which targets remain in each Makefile and why any extra target was retained
 4. how compatibility and target behavior were verified
 5. any unresolved assumptions, skipped commands, or remaining duplication
-
-## Quality Bar
-
-The result must be valid GNU Make, minimal without hiding module behavior, consistent with existing helpers and install flow, clear about target ownership/dependencies and failures, rerunnable, and verified by dry runs or executable checks.
-
-## Final Instruction
-
-Analyze the supplied Makefiles first, then refactor them using the smallest correct GNU Make design. Consolidate only truly shared behavior into the existing `common.mk`, keep module Makefiles focused, and reduce their public interface to `clean`, `install`, and `upgrade` whenever that preserves the established workflow. Validate the resulting target graph and report any compatibility limitation instead of guessing.
