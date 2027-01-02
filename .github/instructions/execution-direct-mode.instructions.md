@@ -1,0 +1,1 @@
+../../ai/instructions/execution-direct-mode.instructions.md
