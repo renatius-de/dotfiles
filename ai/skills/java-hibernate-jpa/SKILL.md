@@ -12,7 +12,7 @@ Problem -> anti-pattern -> fix library for entity mapping and querying. Framewor
 1. Read `pom.xml`/`build.gradle` (or the dependency tree) for `hibernate-core` and the persistence API: `jakarta.persistence` (Hibernate 6+/Jakarta EE 9+) vs `javax.persistence` (Hibernate 5, see `javax-to-jakarta-migration`).
 2. Note the Hibernate major version; behavior differs (see `references/tooling-and-versions.md`). Hibernate 6.0-6.1 implement Jakarta Persistence 3.0, 6.2+ implement 3.1, 7.x implements 3.2, and Hibernate 7 needs Java 17+.
 3. Note the database and whether the schema is managed by Flyway/Liquibase.
-4. Turn on SQL logging and statistics in a test (see `references/tooling-and-versions.md`) before "optimizing" anything: measure statement counts.
+4. Turn on SQL logging and statistics in a test (see `references/tooling-and-versions.md`) before "optimizing" anything: measure statement counts, verifying behavior with statement counts in tests against the real database engine.
 
 ## Quick decision table
 
@@ -39,10 +39,9 @@ Problem -> anti-pattern -> fix library for entity mapping and querying. Framewor
 8. Paginate with a stable `ORDER BY` including a unique tiebreaker; never combine `setMaxResults` with a collection `JOIN FETCH`.
 9. Keep transactions short, at the service boundary; no remote calls or user interaction inside one.
 10. Write and flush in batches for bulk work and clear the persistence context periodically.
-11. Verify behavior with statement counts in tests against the real database engine.
-12. Follow the schema management rule below.
-13. Always follow and strictly adhere to the existing coding style of the target project.
-14. Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
+11. Follow the schema management rule below.
+12. Always follow and strictly adhere to the existing coding style of the target project.
+13. Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 ## Schema management rule
 
