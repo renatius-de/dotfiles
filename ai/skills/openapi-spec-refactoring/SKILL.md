@@ -82,8 +82,6 @@ Use the following extensions only when the consuming Spring Boot 4 integration e
 | `x-enum-description` | Enum schema as a map keyed by the exact enum value, or the exact consumer-defined description format. | Generated clients or documentation need descriptions for individual enum values. Every key must exist in the schema's `enum` array. |
 | `x-enum-varnames` | Enum schema as an array of strings, one entry per enum value in the same order as `enum`. | Generated clients or documentation need expressive member names for each enum value. The array length and order must exactly match the `enum` array. |
 
-`x-enum-varnames` is not a map. It is an ordered array whose items correspond one-to-one with the `enum` values by index. The array must therefore have the same length and the same sequencing as `enum`; otherwise the generated constant or member names will not match the actual enum values.
-
 Example:
 
 ```yaml
@@ -104,8 +102,6 @@ components:
         ARCHIVED: "The record is archived and no longer editable."
         DELETED: "The record has been deleted."
 ```
-
-This pattern preserves both meanings: `x-enum-varnames` supplies code-friendly member names in array order, while `x-enum-description` provides human-readable text keyed by enum value.
 
 For pagination, versioning, and content negotiation, also model the real HTTP contract with standard OpenAPI fields: declare query or header parameters, media types under `content`, response links or pagination schemas where applicable, and explicit status codes. Vendor metadata must never be the only representation of behavior visible to clients.
 
@@ -162,15 +158,6 @@ Provide:
 1. the modernized OpenAPI document in valid YAML or JSON
 2. a concise summary of the structural improvements made
 3. a list of any assumptions or approval requirements that remain
-
-The output should emphasize:
-
-- modularity
-- maintainability
-- clear schema ownership
-- reduced duplication
-- reduced inline complexity
-- compatibility with OpenAPI 3.1
 
 ## Quality bar
 
@@ -238,9 +225,4 @@ Use patterns such as:
 - `#/components/schemas/User` instead of repeated inline user payloads
 - `#/components/parameters/PageParam` instead of repeated page query parameter blocks
 - `#/components/responses/NotFound` instead of repeated 404 payload definitions
-- `oneOf` for strict polymorphic payloads with a small number of meaningful variants
 - `allOf` only when composition is genuinely needed and remains readable
-
-## Final instruction
-
-Refactor the supplied OpenAPI document using the smallest correct, modern OpenAPI 3.1 approach that reduces complexity while preserving the contract unless the user explicitly approves a breaking change. Provide the updated spec and a short summary of the main simplifications.
