@@ -1,0 +1,1 @@
+../../ai/instructions/documentation-governance.instructions.md
