@@ -20,8 +20,7 @@ Apply to tracked `ssh/config` and its `~/.ssh/config.local` contract. Preserve s
 
 ## Do not
 
-- Do not add private key material, tokens, passwords, or sensitive host details to the repository.
-- Do not disable host-key checking or weaken host-key verification to work around connectivity problems.
+- Do not weaken host-key verification to work around connectivity problems.
 - Do not alter permissions or contents under `~/.ssh/keys/` as part of a configuration-only change.
 - Do not assume that a missing optional local override should be created or populated.
 
@@ -35,7 +34,3 @@ Apply to tracked `ssh/config` and its `~/.ssh/config.local` contract. Preserve s
 
 - Account for `Include` resolution when validating a local override. If required includes or the OpenSSH client are unavailable, report the exact limitation rather than claiming validation succeeded.
 - Review the effective settings for the intended host pattern and confirm that authentication and host-key verification remain as designed.
-
-## Success criteria
-
-- The shared and local configuration boundary is preserved, secure defaults remain explicit, and the updated configuration parses without contacting a remote host.
