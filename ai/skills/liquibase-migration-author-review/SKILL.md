@@ -91,14 +91,6 @@ Prioritize findings by deployment impact. For each finding, identify the changes
 - Do not use `clearCheckSums`, manual changelog-table edits, or similar repair mechanisms as a routine response to a checksum mismatch. Diagnose deployment history and follow the project's controlled repair process.
 - If the target database, version, or environment is unavailable, state which checks could not be run and do not claim database-backed validation.
 
-## Decision rules
-
-- Preserve the repository's chosen changelog format, Liquibase version, naming conventions, and database contract.
-- Do not infer the dialect, production deployment state, data volume, downtime allowance, or rollback guarantee.
-- Treat deployed changesets as immutable; correct them with new changesets.
-- Require explicit approval for destructive or irreversible data/schema changes and for operations on shared or production environments.
-- Prefer the smallest safe change that satisfies the requirement. Ask when a missing fact changes migration design or safety.
-
 ## Expected output
 
 For authoring, provide the new changeset(s), rollback decision, rollout and operational considerations, and exact validation performed.
