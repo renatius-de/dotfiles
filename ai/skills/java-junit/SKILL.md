@@ -71,15 +71,14 @@ Surefire defaults pick `*Test`, `Test*`, `*Tests`, `*TestCase`; Failsafe picks `
 
 ## Agent guardrails
 
-1. **Never** delete, comment out, `@Disabled`, weaken (looser assertion, wider tolerance, swallowed exception) or skip a failing test to get green. Find the cause.
+1. **Never** delete, comment out, `@Disabled`, weaken (looser assertion, wider tolerance, swallowed exception) or skip a failing test to get green, and do not add `-DskipTests`, `-Dmaven.test.skip`, `-x test` or `failIfNoTests=false` to make a build pass. Find the cause.
 2. Decide which side is wrong, the test or the production code. If the fix changes **production behavior**, stop and ask the user first; if the test encodes an obviously stale expectation, say so and propose the change.
-3. Do not add `-DskipTests`, `-Dmaven.test.skip`, `-x test` or `failIfNoTests=false` to make a build pass.
-4. Run the narrowest test first, then the full build:
+3. Run the narrowest test first, then the full build:
    - Maven: `mvn -q -Dtest=OrdersTest test` (one method: `-Dtest='OrdersTest#place_should_saveAndNotify_when_itemValid'`), then `mvn verify`.
    - Gradle: `./gradlew test --tests 'demo.OrdersTest'`, then `./gradlew check`.
    Prefer the project wrapper (`./mvnw`, `./gradlew`) when present.
-5. Flaky test: reproduce by rerunning, then remove the nondeterminism (time, order, shared state, async waits); do not add retries.
-6. New code gets new tests beside the existing ones, in the same style: happy path, boundaries, error cases.
+4. Flaky test: reproduce by rerunning, then remove the nondeterminism (time, order, shared state, async waits); do not add retries.
+5. New code gets new tests beside the existing ones, in the same style: happy path, boundaries, error cases.
 
 ## References
 
