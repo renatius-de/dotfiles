@@ -43,7 +43,7 @@ Check and improve the selected configuration as appropriate:
 
 - **Syntax and structure:** validate YAML indentation and structure, remove the obsolete top-level `version` attribute, preserve valid Compose specification features, and keep interpolation behavior intact.
 - **Completeness:** add `healthcheck`, suitable `restart` policies such as `unless-stopped`, explicit networks and named volumes, and bounded log rotation where these choices are appropriate for the service.
-- **Security:** replace `latest` image tags with specific compatible versions when the required version can be established; otherwise flag the tag and ask for the desired version. Identify hardcoded passwords, tokens, API keys, and certificates. Recommend `.env` variables for non-secret configuration and Docker secrets or an external secret manager for sensitive values. Never print or expose secret values.
+- **Security:** replace `latest` image tags with specific compatible versions when the required version can be established; otherwise flag the tag and ask for the desired version. Identify hardcoded passwords, tokens, API keys, and certificates. Recommend `.env` variables for non-secret configuration and Docker secrets or an external secret manager for sensitive values.
 - **Resources and performance:** add meaningful `deploy.resources.limits` for CPU and memory only when the workload or project constraints justify a safe value. Ask before guessing limits that could prevent a service from operating correctly.
 - **Operational behavior:** review service dependencies, readiness versus startup ordering, port exposure, bind mounts, data persistence, least-privilege settings, and network exposure. Do not add privileged mode, broad host mounts, or public ports without a clear requirement.
 
@@ -73,10 +73,9 @@ If startup fails, diagnose the relevant configuration or runtime issue, make onl
 
 ## Safety and decision rules
 
-- Never guess which Compose file to modify when multiple candidates exist.
 - Never create services, credentials, image versions, resource limits, or persistent-volume behavior from unsupported assumptions.
 - Never echo secret values in output, logs, diffs, or examples.
-- Do not automatically pull unpinned images or start containers without user approval.
+- Do not automatically pull unpinned images without user approval.
 - Treat destructive operations such as volume removal, container recreation with data impact, or pruning as requiring separate explicit approval.
 - Preserve compatibility unless the user approves a breaking change and clearly describe the impact.
 
@@ -89,12 +88,3 @@ Report:
 3. security concerns and any unresolved assumptions
 4. the exact validation command and its result
 5. when approved, service states, health status, and relevant log findings
-
-## Completion checklist
-
-- YAML and Compose structure were validated.
-- Obsolete syntax and justified best-practice gaps were addressed.
-- Image tags, secrets, resource limits, persistence, networking, and logs were reviewed.
-- `docker compose config` succeeded, or the unavailable prerequisite was reported.
-- Container startup was performed only after explicit approval.
-- The final report names remaining risks and assumptions.
