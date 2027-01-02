@@ -72,7 +72,3 @@ Favor clear, consistent, maintainable assets; write generated text in English un
 ## Completion checklist
 
 Confirm all relevant files were reviewed; naming/metadata are consistent; content is concise, purposeful, and free of reducible redundancy; and every changed file was reread and validated.
-
-## Success criteria
-
-The asset set is consistent, discoverable, maintainable, free of duplicate or weak guidance, and structurally verified.
