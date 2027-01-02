@@ -13,7 +13,7 @@ Create text-based ASCII art diagrams using PlantUML. Perfect for documentation i
 
 ## What is PlantUML ASCII Art?
 
-PlantUML can generate diagrams as plain text (ASCII art) instead of images. This is useful for:
+PlantUML can generate diagrams as plain text instead of images. Useful for:
 
 - Terminal-based workflows
 - Git commits/PRs without image support
@@ -267,39 +267,9 @@ plantuml -txt -charset UTF-8 diagram.puml
   │              │
 ```
 
-## Quick Reference
-
-```bash
-# Create sequence diagram in ASCII
-cat > seq.puml << 'EOF'
-@startuml
-Alice -> Bob: Request
-Bob --> Alice: Response
-@enduml
-EOF
-
-plantuml -txt seq.puml
-cat seq.atxt
-
-# Create with Unicode
-plantuml -utxt seq.puml
-cat seq.utxt
-```
-
 ## Troubleshooting
 
-**Problem**: Garbled Unicode characters
-
-- **Solution**: Ensure terminal supports UTF-8 and has proper font
-
-**Problem**: Diagram looks misaligned
-
-- **Solution**: Use fixed-width font (Courier, Monaco, Consolas)
-
-**Problem**: Command not found
-
-- **Solution**: Install PlantUML or use Java JAR directly
-
-**Problem**: Output file not created
-
-- **Solution**: Check file permissions, ensure PlantUML has write access
+- Garbled Unicode characters: ensure terminal supports UTF-8 and has proper font
+- Misaligned diagram: use fixed-width font (Courier, Monaco, Consolas)
+- Command not found: install PlantUML or use Java JAR directly
+- Output file not created: check file permissions, ensure PlantUML has write access
