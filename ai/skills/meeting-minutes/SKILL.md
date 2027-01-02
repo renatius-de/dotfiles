@@ -174,12 +174,7 @@ Brief, factual, timestamp optional:
 
 ## DO / DON'T
 
-**DO:**
-
-- Include owner and due date for every action item.
-- Provide acceptance criteria for action items when possible.
-- Link to artifacts (tickets, slides, recordings) for traceability.
-- Send draft for quick review if minutes contain significant decisions.
+Link artifacts (tickets, slides, recordings) for traceability.
 
 **DON'T:**
 
@@ -218,10 +213,6 @@ Brief, factual, timestamp optional:
 - Next Steps / Next Meeting:
 ```
 
-### Detailed minutes template (full schema):
-
-Use the Strict Minutes Schema above.
-
 ---
 
 ## Verification & Acceptance Criteria for Generated Minutes
@@ -232,4 +223,3 @@ A generated minutes document is acceptable if:
 - Every action item has an assigned owner and a due date or a clear timeframe.
 - All significant decisions are captured with at least 1-line rationale.
 - Attachments or references are listed or explicitly marked `None`.
-- The document is factual; uncertain items are labeled `TBD`.
