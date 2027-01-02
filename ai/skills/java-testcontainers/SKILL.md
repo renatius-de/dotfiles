@@ -20,7 +20,7 @@ Run real dependencies (databases, brokers, caches) in Docker for integration tes
 - Module container classes moved to per-module packages, e.g. `org.testcontainers.postgresql.PostgreSQLContainer` (1.x: `org.testcontainers.containers.PostgreSQLContainer`). Core classes (`GenericContainer`, `Network`, `wait.strategy.*`) remain under `org.testcontainers.containers`.
 - Module container classes are no longer generic: `PostgreSQLContainer`, not `PostgreSQLContainer<?>`.
 - Use a BOM to keep versions aligned: `org.testcontainers:testcontainers-bom:2.0.5` (verify the current release on Maven Central).
-- Docker Compose: use `ComposeContainer` (Compose v2); `DockerComposeContainer` is still present in 2.0.5 (older API); prefer `ComposeContainer`.
+- Docker Compose: use `ComposeContainer` (Compose v2); `DockerComposeContainer` (older API) is still present in 2.0.5.
 
 ```xml
 <dependencyManagement>
@@ -98,10 +98,8 @@ Prefer sharing a container and isolating **data** (truncate/rollback, unique sch
 
 ## Checklist
 
-- [ ] Image tag pinned and matches production.
 - [ ] Wait strategy meaningful (module defaults are usually fine; custom for `GenericContainer`).
 - [ ] No fixed host ports; use `getMappedPort`/`getHost`.
-- [ ] Containers shared across classes where possible (singleton).
 - [ ] Integration tests named `*IT` and run by failsafe (Maven) or a separate Gradle test task, so unit tests stay fast.
 - [ ] No secrets or real credentials in test containers.
 - [ ] CI runner has Docker; log output is captured on failure.
