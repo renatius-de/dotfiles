@@ -41,29 +41,11 @@ make -n install
 
 ## Best Practices
 
-- Avoid destructive changes to user home directory content.
-- Keep documentation aligned with the actual `Makefile` behavior.
-- Prefer reuse of shared helpers in `make/common.mk` over restoring duplicated logic.
-- Validate edits with a dry run before committing.
-- Keep change sets small and module-specific.
+Keep changes small and module-specific, avoid destructive changes to `$HOME`, reuse `make/common.mk` helpers, keep docs aligned with Makefile behavior, and validate with `make -n install`. Follow `.github/instructions/makefile-standards.instructions.md` for Makefile edits.
 
 ## Scope
 
-This repository primarily covers:
-
-- Makefile orchestration and root-level setup
-- symlink installation logic
-- shell configuration, Git, SSH, Vim, and Zsh modules
-- project documentation and maintenance guidance
-
-## When to Update This Repository
-
-Typical maintenance tasks include:
-
-- adjusting installation or symlink behavior
-- refining module documentation and Makefile targets
-- fixing root-level orchestration or shared helpers
-- simplifying or modernizing configuration logic
+Makefile orchestration, symlink installation, shell/Git/SSH/Vim/Zsh modules, and project documentation.
 
 ## Related Documentation
 
