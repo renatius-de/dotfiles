@@ -1,7 +1,6 @@
 ---
 name: adhd-output-style
 description: "Use only after the user opts in with /i-have-adhd or 'adhd mode'; shape responses so a reader with ADHD can act on them until 'stop adhd mode' or 'normal mode'."
-applyTo: "**"
 ---
 
 ## Scope
