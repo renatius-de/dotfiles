@@ -70,10 +70,8 @@ If Docker is unavailable, report that validation could not be executed and provi
 
 ## Safety and decision rules
 
-- Never choose a Dockerfile silently when multiple candidates exist.
 - Never guess base-image versions, runtime ports, health endpoints, users, package requirements, or startup commands when the project does not establish them.
 - Never put passwords, tokens, private keys, or other secrets in Dockerfiles, image layers, build arguments, logs, or reports.
-- Do not run `docker build` or `docker run` without explicit user approval.
 - Do not use `--privileged`, mount sensitive host paths, disable TLS verification, or broaden container permissions to make validation pass.
 - Preserve compatibility unless the user approves a breaking change, and describe the impact of changes to exposed ports, startup commands, runtime users, or image families.
 
@@ -86,12 +84,3 @@ Report:
 3. security concerns and unresolved assumptions
 4. the exact build command and its result, or the reason it was not executed
 5. the smoke-test command and observed startup result, when approved and available
-
-## Completion checklist
-
-- Build context, `.dockerignore`, dependencies, and runtime requirements were reviewed as needed.
-- Multi-stage structure, caching, base-image pinning, least privilege, package cleanup, and operational metadata were evaluated.
-- The Dockerfile was built successfully, or the unavailable prerequisite or missing approval was reported.
-- The resulting image was smoke-tested when build and run permission was granted.
-- Build output and runtime behavior were reviewed for warnings, errors, inefficiencies, and security risks.
-- Remaining assumptions and risks were reported clearly.
