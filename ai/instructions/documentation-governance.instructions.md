@@ -19,4 +19,4 @@ Applies to README files, documentation, and user-facing guidance when behavior, 
 
 ## Documentation standard
 
-Keep documentation concise, relevant, maintainable, accurate, and English-only; prefer focused edits over broad rewrites.
+Keep documentation concise, relevant, maintainable, and accurate; prefer focused edits over broad rewrites.
