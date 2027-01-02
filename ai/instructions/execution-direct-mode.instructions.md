@@ -17,7 +17,3 @@ For approved, clear implementation work that needs no clarification. Governs exe
 ## Do not
 
 - Avoid speculative changes, broad refactors, unrelated cleanup, repetitive status/explanations, unnecessary alternatives, and guesses about requirements, APIs, or intent.
-
-## Execution standard
-
-After confirmation, act without delay, follow the task and project conventions, and favor timely completion with evidence over prolonged optimization.
