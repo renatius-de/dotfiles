@@ -109,7 +109,6 @@ Report skipped checks, unresolved ambiguities, and commands that were not safe t
 - Accuracy takes precedence over completeness of prose.
 - Technical evidence takes precedence over assumptions or remembered behavior.
 - Minimal factual correction takes precedence over stylistic improvement.
-- Preserve compatibility and existing documentation structure unless a verified discrepancy requires a change.
 - When a claim cannot be confirmed or disproven, leave it unchanged and report it as an open question.
 
 ## Expected Output
@@ -121,18 +120,3 @@ After completing the review, report:
 3. which technical or functional claims were verified
 4. which checks and dry runs were executed
 5. any unresolved ambiguities, skipped commands, or remaining documentation risks
-
-## Quality Bar
-
-The result should be:
-
-- factually aligned with the current project
-- complete across all existing README files
-- minimally changed
-- free of unnecessary language rewrites
-- consistent with the actual commands, paths, architecture, and workflows
-- easy to audit from a focused diff
-
-## Final Instruction
-
-Analyze the entire project and inspect every existing `README.md` before making changes. Update only technically or functionally necessary content, preserve correct existing text, keep language and grammar edits to an absolute minimum, and verify the resulting documentation against the implementation and safe project checks.
