@@ -47,7 +47,8 @@ Use this skill when a Java class has high cyclomatic complexity, deep nesting, d
    - Use unnamed variables and unnamed patterns where they improve clarity and remove boilerplate.
    - Use sequenced collections and sequence-aware APIs when they simplify ordering logic.
    - Consider virtual threads for blocking I/O-heavy or high-concurrency tasks when the design matches the runtime model.
-   - Use preview or incubating Java 25 features only if the project explicitly permits them and they are appropriate for the codebase.
+   - Use flexible constructor bodies and structured concurrency with modern executors where they reduce ceremony or complexity in parallel workflows.
+   - Use preview or incubating Java 25 features only if the project is configured for them and explicitly permits them, and the code remains stable.
 
 ## Required workflow
 
@@ -67,17 +68,7 @@ Record the complexity findings for the final summary.
 
 ### Step 2: Clarify ambiguity before changes
 
-If any of the following are unclear, request a concise clarification before changing the code:
-
-- business intent behind a rule or decision,
-- edge-case behavior,
-- expected validation outcome,
-- required exception semantics,
-- framework constraints,
-- persistence or transaction boundaries,
-- or test expectations.
-
-If the requirements are clear, skip this step and proceed.
+Apply mandatory rule 2. If the requirements are clear, skip this step.
 
 ### Step 3: Propose a refactoring strategy
 
@@ -96,13 +87,7 @@ Use one or more of the following:
 
 ### Step 4: Implement the refactoring
 
-The class should:
-
-- keep the same public API unless the user explicitly requests a change,
-- reduce complexity without changing behavior,
-- use Java 25 features where they meaningfully simplify the code,
-- remain easy to read and maintain,
-- and include only the necessary refactor, not speculative redesign.
+Apply only the necessary refactor, not speculative redesign.
 
 ### Step 5: Validate the refactor
 
@@ -116,39 +101,18 @@ Recommended tests include:
 - concurrency safety when virtual threads or shared state are involved,
 - parser or mapping correctness.
 
-## Java 25-specific guidance
-
-Apply these Java 25 patterns where appropriate:
-
-- Enhanced pattern matching in `instanceof` and `switch`.
-- Record patterns for compact deconstruction of complex values.
-- Unnamed variables and unnamed patterns to reduce local clutter in short-lived scopes.
-- Pattern matching with `switch` expressions for state-based decisions.
-- Sequenced collections and sequence-aware iteration for ordered-state logic.
-- Flexible constructor bodies and modern constructor patterns where they reduce ceremony.
-- Virtual threads for blocking I/O or task-oriented concurrency.
-- Structured concurrency and modern executor patterns when they reduce complexity in parallel workflows.
-- Preview features only when the project is configured for Java 25 preview support and the code remains stable.
-
 ## Refactoring rules
 
 - Prefer readability over cleverness.
-- Prefer early returns and guard clauses over deeply nested branching.
-- Prefer small, single-purpose methods over giant imperative blocks.
-- Prefer modern Java patterns when they reduce boilerplate and do not obscure intent.
-- Preserve observable behavior exactly unless explicitly requested otherwise.
 - Eliminate duplication only when the extracted logic stays easy to understand.
-- Do not over-abstract local logic into a framework-like architecture.
+- Preserve observable behavior exactly unless explicitly requested otherwise.
 
 ## Anti-patterns to avoid
 
 - Do not refactor without understanding the original behavior.
-- Do not change business rules to simplify the code.
 - Do not hide failures by swallowing exceptions.
 - Do not replace a clear algorithm with a more obscure one.
-- Do not overuse Java 25 features where classic Java would be clearer.
 - Do not add concurrency or virtual-thread usage without understanding the task and thread model.
-- Do not use preview features casually when project constraints or compatibility requirements forbid them.
 
 ## Output format
 
