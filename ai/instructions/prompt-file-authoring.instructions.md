@@ -6,8 +6,6 @@ applyTo: '**/*.prompt.md'
 
 # Copilot Prompt Files Guidelines
 
-Instructions for creating effective and maintainable prompt files that guide GitHub Copilot in delivering consistent, high-quality outcomes across any repository.
-
 ## Scope and Principles
 - Target audience: maintainers and contributors authoring reusable prompts for Copilot Chat.
 - Goals: predictable behaviour, clear expectations, minimal permissions, and portability across repositories.
