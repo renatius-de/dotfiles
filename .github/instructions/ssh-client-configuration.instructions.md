@@ -1,0 +1,1 @@
+../../ai/instructions/ssh-client-configuration.instructions.md
