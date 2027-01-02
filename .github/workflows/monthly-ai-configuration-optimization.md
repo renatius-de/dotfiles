@@ -19,13 +19,13 @@ safe-outputs:
 
 # Monthly AI Configuration Optimization
 
-Once a month, review the repository-managed AI instructions and skills under `ai/` using the `ai-chat-agent-configuration-optimization` skill at `ai/skills/ai-chat-agent-configuration-optimization/SKILL.md`.
+Once a month, review the repository-managed AI instructions, skills, and prompts under `ai/` and `.github/` using the `ai-chat-agent-configuration-optimization` skill at `ai/skills/ai-chat-agent-configuration-optimization/SKILL.md`.
 
 Configure a valid `COPILOT_GITHUB_TOKEN` repository Actions secret for the Copilot engine before enabling this workflow. The repository is user-owned, so the organization-billed `copilot-requests: write` authentication path is not assumed.
 
 ## Review scope
 
-Discover and read all matching files recursively under `ai/`:
+Discover and read all matching files recursively under `ai/` and `.github/`:
 
 - `*.instructions.md`
 - `SKILL.md`
