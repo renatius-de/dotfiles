@@ -30,10 +30,4 @@ Apply when authoring, reviewing, or changing GitHub Actions workflow files. Pres
 ## Do not
 
 - Do not broaden triggers, token permissions, runner access, or secret availability without a demonstrated requirement.
-- Do not run or dispatch workflows that publish, deploy, or otherwise affect external systems without explicit approval.
-- Do not use unverified action references, expose secrets in logs, or claim runtime success based only on source inspection.
-- Do not alter unrelated workflow behavior as incidental cleanup.
 
-## Success criteria
-
-The change preserves the intended workflow contract, uses least privilege, protects secrets and untrusted inputs, and has accurate validation results and remaining risks reported.
