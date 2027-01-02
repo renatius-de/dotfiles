@@ -16,8 +16,6 @@ Before changing code, locate:
 - The authoritative schema source: DDL, Liquibase changelog, Flyway migration, schema dump, or database metadata.
 - The build command, Java version, JPA provider, Spring Boot version, and Lombok configuration.
 - Representative repositories, services, DTOs, queries, tests, and construction sites.
-- Always follow and strictly adhere to the existing coding style of the target project.
-- Always use explicit class/package imports instead of fully qualified domain names (FQDN) in code blocks.
 
 If the entity or schema is unavailable, stop and report it; do not invent mappings, constraints, relationships, or migrations.
 
