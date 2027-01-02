@@ -37,7 +37,3 @@ Apply to Lua under `vim/`, including `vim/init.lua`. Preserve the module contrac
 
 - Use the repository's Makefile dry run when an installation target changes. Do not run install or clean targets as a configuration syntax check.
 - If Neovim is unavailable, state that runtime configuration validation could not be run.
-
-## Success criteria
-
-- The configuration loads on the supported Neovim version, retains the repository's installation and state-directory conventions, and introduces no unapproved dependencies or startup side effects.
