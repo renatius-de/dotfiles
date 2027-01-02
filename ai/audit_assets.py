@@ -132,7 +132,8 @@ def security_checks(text: str) -> list[str]:
             continue
         findings.append(label)
     if re.search(r"(?i)security|oauth|csrf|tls|secret|credential|token", text) and not re.search(
-        r"(?i)do not|never|avoid|validate|protect|least privilege|without exposing|keep .*out|pin(?:ned)?",
+        r"(?i)do not|never|avoid|validate|protect|least privilege|"
+        r"without exposing|keep .*out|pin(?:ned)?",
         text,
     ):
         findings.append("security-sensitive topic lacks an explicit protective rule")
