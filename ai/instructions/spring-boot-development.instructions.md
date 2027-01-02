@@ -1,7 +1,8 @@
 ---
 name: spring-boot-development
 description: 'Guidelines for building Spring Boot base applications'
-applyTo: '**/*.java'
+applyTo: '**/*.java, **/application*.properties, **/application*.yml, **/application*.yaml, **/pom.xml, **/build.gradle, **/build.gradle.kts'
+description: 'Quarkus development standards and instructions'
 ---
 
 # Spring Boot Development
