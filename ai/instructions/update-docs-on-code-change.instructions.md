@@ -81,19 +81,6 @@ of instructions that are independent of the entirety of this instruction file. C
 - **apply-git-integration** : false
   - **apply-condition** : unset
 
-<!--
-| Configuration Property         | Default | Description                                                                 | When to Enable/Disable                                      |
-|-------------------------------|---------|-----------------------------------------------------------------------------|-------------------------------------------------------------|
-| apply-doc-file-structure      | true    | Ensures documentation follows a consistent file structure.                  | Disable if you want to allow free-form doc organization.    |
-| apply-doc-verification        | true    | Verifies that documentation matches code changes.                           | Disable if verification is handled elsewhere.               |
-| apply-doc-quality-standard    | true    | Enforces documentation quality standards.                                   | Disable if quality standards are not required.              |
-| apply-automation-tooling      | true    | Uses automation tools to update documentation.                              | Disable if you prefer manual documentation updates.         |
-| apply-doc-patterns            | true    | Applies common documentation patterns and templates.                        | Disable for custom or unconventional documentation styles.  |
-| apply-best-practices          | true    | Enforces best practices in documentation.                                   | Disable if best practices are not a priority.               |
-| apply-validation-commands     | true    | Runs validation commands to check documentation correctness.                 | Disable if validation is not needed.                        |
-| apply-maintenance-schedule    | true    | Schedules regular documentation maintenance.                                | Disable if maintenance is managed differently.              |
-| apply-git-integration         | false   | Integrates documentation updates with Git workflows.                        | Enable if you want automatic Git integration.               |
--->
 ## When to Update Documentation
 
 ### Trigger Conditions
@@ -445,8 +432,6 @@ If `apply-best-practices == true`, then apply the following configurable instruc
 - ✅ Include before/after examples for changes to be reviewed before applying
 - ✅ Test code examples before committing
 - ✅ Use consistent formatting and terminology
-- ✅ Document limitations and edge cases
-- ✅ Provide migration paths for breaking changes
 - ✅ Keep documentation DRY (link instead of duplicating)
 
 ### Don'ts
