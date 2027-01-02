@@ -52,16 +52,8 @@ If Docker is unavailable or permission is not granted, report that runtime valid
 
 ## Clarification and safety rules
 
-- Never choose silently among multiple Dockerfiles.
 - Never invent image versions, ports, health endpoints, users, package requirements, or startup commands.
 
 ## Expected output
 
 Report the selected Dockerfile, alternatives requiring selection, findings, applied changes, security concerns, unresolved assumptions, exact validation commands and results, and smoke-test observations when available.
-
-## Completion checklist
-
-- The correct Dockerfile was selected explicitly.
-- Multi-stage builds, caching, pinned images, least privilege, cache cleanup, and operational metadata were evaluated.
-- Build and smoke-test permission was requested before Docker execution.
-- Build logs and runtime behavior were reviewed, or unavailable checks were reported accurately.
