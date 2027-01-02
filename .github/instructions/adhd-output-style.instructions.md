@@ -1,1 +1,0 @@
-../../ai/instructions/adhd-output-style.instructions.md
