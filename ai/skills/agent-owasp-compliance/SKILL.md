@@ -17,7 +17,7 @@ Evaluate AI agent systems against the OWASP Agentic Security Initiative (ASI) To
 
 ## Overview
 
-The OWASP ASI Top 10 defines the critical security risks specific to autonomous AI agents — not LLMs, not chatbots, but agents that call tools, access systems, and act on behalf of users. This skill checks whether your agent implementation addresses each risk.
+The OWASP ASI Top 10 defines security risks specific to autonomous AI agents (not LLMs or chatbots) that call tools, access systems, and act on behalf of users. This skill checks whether an agent implementation addresses each risk.
 
 ## The 10 Risks
 
@@ -56,12 +56,10 @@ def check_asi_01(project_path: str) -> dict:
         r"os\.system\(",
     ]
 
-    # Scan Python files for signals
-    root = Path(project_path)
     positive_matches = []
     negative_matches = []
 
-    for py_file in root.rglob("*.py"):
+    for py_file in Path(project_path).rglob("*.py"):
         content = py_file.read_text(errors="ignore")
         for pattern in positive_patterns:
             if pattern in content:
@@ -70,33 +68,25 @@ def check_asi_01(project_path: str) -> dict:
             if re.search(pattern, content):
                 negative_matches.append(f"{py_file.name}: {pattern}")
 
-    positive_found = len(positive_matches) > 0
-    negative_found = len(negative_matches) > 0
-
     return {
         "risk": "ASI-01",
         "name": "Prompt Injection",
-        "status": "pass" if positive_found and not negative_found else "fail",
+        "status": "pass" if positive_matches and not negative_matches else "fail",
         "controls_found": positive_matches,
         "vulnerabilities": negative_matches,
         "recommendation": "Add input validation before tool execution, not just output filtering"
     }
 ```
 
-**What passing looks like:**
+**Passing:**
 ```python
-# GOOD: Validate before tool execution
 result = policy_engine.evaluate(user_input)
 if result.action == "deny":
     return "Request blocked by policy"
 tool_result = await execute_tool(validated_input)
 ```
 
-**What failing looks like:**
-```python
-# BAD: User input goes directly to tool
-tool_result = await execute_tool(user_input)  # No validation
-```
+**Failing:** `tool_result = await execute_tool(user_input)` (no validation).
 
 ---
 
@@ -125,7 +115,7 @@ def execute_tool(name: str, args: dict):
 
 ## Check ASI-03: Excessive Agency
 
-Verify agent capabilities are bounded — not open-ended.
+Verify agent capabilities are bounded.
 
 **What to search for:**
 - Explicit capability lists or execution rings
@@ -153,7 +143,7 @@ Verify agents cannot promote their own privileges.
 
 ## Check ASI-05: Trust Boundary Violation
 
-In multi-agent systems, verify that agents verify each other's identity before accepting instructions.
+In multi-agent systems, verify agents check each other's identity before accepting instructions.
 
 **What to search for:**
 - Agent identity verification (DIDs, signed tokens, API keys)
@@ -284,8 +274,6 @@ pip install agent-governance-toolkit
 
 ## Quick Assessment Questions
 
-Use these to rapidly assess an agent system:
-
 1. **Does user input pass through validation before reaching any tool?** (ASI-01)
 2. **Is there an explicit list of what tools the agent can call?** (ASI-02)
 3. **Can the agent do anything, or are its capabilities bounded?** (ASI-03)
@@ -297,7 +285,7 @@ Use these to rapidly assess an agent system:
 9. **Are plugins/tools integrity-verified before use?** (ASI-09)
 10. **Is there a circuit breaker or kill switch?** (ASI-10)
 
-If you answer "no" to any of these, that's a gap to address.
+Any "no" is a gap to address.
 
 ---
 
